@@ -1,0 +1,109 @@
+const {canvas,exportArt}=require('./pixel.cjs');
+function cat(f){
+const c=canvas(48,32,{k:'1a1220',b:'50263a',d:'8a4130',a:'bc5e31',o:'e28a40',g:'ffb755',p:'ffda91',h:'ffe8b1',W:'fff6d8',w:'efd6b9',s:'bb8781',e:'ee9386',m:'aa5152',K:'282230',t:'494050',u:'75677a',G:'a8de88'});
+const {el,r,l,art,outline,at,shift,path}=c;
+let lift=[0,0,-1,-1,0,-1,-2,-1][f],paw=[0,0,0,0,0,1,3,2][f];
+el(26,21,15,3,'b');
+el(30,16+lift/2,13,8,'a');
+el(30,15+lift/2,12.7,7.6,'o');
+el(30,14+lift/2,12.3,6.6,'g');
+el(30,12.5+lift/2,10.6,4.7,'p');
+el(21,17,7,6,'w');
+el(20,16,6.6,5.5,'W');
+shift(0,Math.min(0,lift+1));
+art(24,8,`..ppaogpppaogpp
+.pghpaogpppaogppp
+.hpppgoopphgoogppp
+ppphppgoophhpgogpg
+ppphpppgopphppgogo
+.gpphppgppppppgogg
+.opphpppgppgoggggo
+..gpppaoggppgoooa
+..oooggooppppoooa
+..aoggggooggogga
+...aoogaoogogod`);
+shift();
+el(34,20,6.8,3.8,'a');
+el(34,19,6.2,3.5,'g');
+el(35,19,4.2,2.4,'p');
+art(28,18,`......pogaap
+....ppppgoaa
+...googgpgoo
+..gggaaooggo.
+.oooggggggo
+.aaaoooodd`);
+let tail=[0,0,1,2,2,1,0,-1][f];
+path('b',42,17,42,21,40,23,35,24,31,24);
+for(let i=0;i<14;i++){
+ let x=i<4?42-(i>>1):44-i,y=i<4?18+i:22+Math.round(Math.sin((i-4)*.3)+tail*Math.max(0,i-8)/5);
+ el(x,y,2,1.9,'b');el(x,y-1,1.9,1.35,i>10?'w':i%4<2?'a':'o');el(x,y-2,1.5,.75,i>10?'W':i%4<2?'o':'g');
+}
+art(7,20,`....dswwwww
+..bswwWWWWw
+.bwWWWWWWWs
+.swWwWwwss
+..bssssbb`);
+art(18-paw,18+paw,`.....ppphwg
+....pppWWwa
+...pWWWWwsd
+..hWWWWwsd
+..WWWWwws
+.wWWWWwsb
+.wWWWwwb
+.swwsws
+..bssb`);
+shift(0,lift);
+art(4,4,`.kk.................kk
+.kgk...............kpk
+.kpgk....kkk.....kkghk
+.kpegkkkgpppggkkkpgopk
+.kpmeogppggpgpgppgemok
+.kpmeagppagpagppgempok
+.kgeogppgaoaggoopgemak
+..agppppggooggpppggad
+.dggggppppggpppppppgoa
+.agpoogpppppppgpppgggd
+.ogggaogpphpgggogggoad
+.agggoogphhhpppgppgooab
+dapggggphWWWhppggooaoad
+.aoggpphWWWWWhppppggga
+..dgpWWWWWWWWWWWhppga
+.aogwWWWWWWWWWWWWwgaod
+..daswWWWWWWWWWWwwgad
+....dswwwWWWwwwwsdd
+......bsswwwssssb
+.........bbbbb`);
+art(4,9,`..................kkk
+...............kkkKKk
+............kkkKKkkk
+.........kkkKKkkk
+.kk.kkkkKKKkkk
+.kKkkkkkkkkk
+..kkttKKKKk
+..kKtKKKKKk
+..kKKKKKKKk
+...kKKKKKk
+....kkkkk`);
+art(17,14,f===3?`...daa.
+..d....
+.kkkkkk`:`...dadd
+..aaa..
+.kkkkkk
+..wGkkw
+...aaa`);
+if(f===6)art(18,16,`kkkkk
+wGkkw
+wGWkw
+.aaa`);
+art(12,17,`..W..
+.bmmb
+..bd.
+..d..
+.b.b.`);
+path('w',4,17,8,18);path('s',3,20,7,19);path('w',21,18,26,17);path('s',22,19,26,20);
+shift();
+outline('k');
+return c;
+}
+let frames=Array.from({length:8},(_,f)=>cat(f));
+exportArt('Pirat',48,32,frames,[frames[0],frames[6]],9);

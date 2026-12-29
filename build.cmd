@@ -1,6 +1,12 @@
 @echo off
 cd /d "%~dp0"
-"%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /resource:Heroes.png,Heroes.png /out:Basement.exe Basement.cs Yard.cs Combat.cs Animation.cs CombatTests.cs Bath.cs Interface.cs Enemies.cs
+if not defined UNITY_EXE set "UNITY_EXE=%ProgramFiles%\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe"
+if not exist "%UNITY_EXE%" (
+  echo Set UNITY_EXE to the path to Unity.exe
+  exit /b 1
+)
+start "" /wait "%UNITY_EXE%" -batchmode -nographics -quit -projectPath "%CD%" -executeMethod Desktop.Build -logFile "%CD%\unity.log"
 if errorlevel 1 exit /b 1
-start "" /wait Basement.exe --test
+if /i not "%~1"=="--test" exit /b 0
+start "" /wait "Build\Windows\abdrogalik.exe" -batchmode -nographics --test -logFile "%CD%\test.log"
 exit /b %errorlevel%

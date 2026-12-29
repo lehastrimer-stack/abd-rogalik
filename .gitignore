@@ -1,1 +1,14 @@
 /Basement.exe
+
+/Library/
+/Temp/
+/Logs/
+/Build/
+/UserSettings/
+/obj/
+/*.log
+/*.csproj
+/*.sln*
+/MemoryCaptures/
+/graphify-out/
+/Legacy/WinForms/Basement.exe

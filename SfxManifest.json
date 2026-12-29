@@ -1,0 +1,1692 @@
+{
+  "source": "Lumina SFX 1.5.0",
+  "license": "Lumina Open Game Audio License 1.0",
+  "folder": "Assets/Resources/Sfx",
+  "sounds": [
+    {
+      "file": "focus.wav",
+      "recipe": "settings-focus-felt-tick",
+      "sha256": "d874163237fb9e96c799f5ae061cfddacde9d27f8a097fbc5dd7f1369d9fab7c",
+      "credits": [
+        {
+          "title": "Normal click",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "accept.wav",
+      "recipe": "settings-tab-walnut-detent",
+      "sha256": "0798da9b4f5b58512001dfe8e4bea28b79d68b3f34fe6887feef9a47caa2f2e2",
+      "credits": [
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "back.wav",
+      "recipe": "settings-back-suede-release",
+      "sha256": "9af80c5340d044b30379f4bcde870193f32561584149337d3b4757677c210309",
+      "credits": [
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "reject.wav",
+      "recipe": "menu-blocked-double-tap",
+      "sha256": "ed4e05cc4768a364fe269d6fae9fee41cd3c02016ea9eb89c83ba4d53d0f50db",
+      "credits": []
+    },
+    {
+      "file": "select.wav",
+      "recipe": "inventory-magnet-seat",
+      "sha256": "739b2f156d4efd09e598d7582911372f55b6f7c8c1bd3f8719cedbdc0dbe618b",
+      "credits": [
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "map.wav",
+      "recipe": "map-folded-for-a-pocket",
+      "fitSec": 0.28,
+      "sha256": "0456a15d8819641336d9281829978c8953e1b274ad641b6c2a37c6a06d9388e8",
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "A paper bag filled with tea 1",
+          "author": "fthgurdy",
+          "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "cards.wav",
+      "recipe": "cards-dealt-onto-a-wooden-counter",
+      "fitSec": 0.48,
+      "sha256": "6b5a2e66d6e8c9d8976f96a98976c8739256e8610a8afdb4948bab6d5fc06d5b",
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "pick.wav",
+      "recipe": "card-reveal-flips-into-focus",
+      "fitSec": 0.28,
+      "sha256": "eed5fe220267b20c65d48fef9b5b3324064b08d6eee57dc31fe28aeadc4524aa",
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Normal click",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "pair.wav",
+      "recipe": "rune-puzzle-solved",
+      "fitSec": 0.65,
+      "sha256": "6632bfdf36d9ffae23797ad12b777141b1493bdaec7d1b45108cf1c70262e0b7",
+      "credits": []
+    },
+    {
+      "file": "shop.wav",
+      "recipe": "leather-pouch-clasp-opened",
+      "fitSec": 0.28,
+      "sha256": "60edc08048cf4eaa742ef12011f69ff024daef70f953ee500fd77ea7060090ee",
+      "credits": [
+        {
+          "title": "Tapedeck open and closing",
+          "author": "stecman",
+          "url": "https://freesound.org/people/stecman/sounds/376059/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "buy.wav",
+      "recipe": "coins-swept-into-a-purse",
+      "fitSec": 0.5,
+      "sha256": "35f4fdc870a910b1dd3c9805385939cc3c084f2087a3a9e2844b79b1409fa1b2",
+      "credits": [
+        {
+          "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+          "author": "DBS_Sounds",
+          "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "coin.wav",
+      "recipe": "coin-pile-drop",
+      "fitSec": 0.34,
+      "sha256": "2ba30c1c1d51c89b47f1f2969ea353bb8754f88f7be4f058c54c8e848dbe93a6",
+      "credits": [
+        {
+          "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+          "author": "DBS_Sounds",
+          "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "chest.wav",
+      "recipe": "wooden-chest-open",
+      "fitSec": 0.65,
+      "sha256": "797a234cc91e67412579d49ef815c6515b1b4592f89746a0e58e2eff0b8cb790",
+      "credits": [
+        {
+          "title": "Wooden Chest Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573654/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "clear.wav",
+      "recipe": "wooden-chest-latch-release",
+      "fitSec": 0.34,
+      "sha256": "c6da7dd7f05f56844d8fc02201ff7d13dad4263af22669defc225b29dd8eb2f4",
+      "credits": [
+        {
+          "title": "Wooden Chest Lid Latches Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573653/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "victory.wav",
+      "recipe": "score-relay-objective-secured",
+      "fitSec": 0.7,
+      "sha256": "80469f8778aa1df20a16aeeb9372210ff20344cd3e0d7a84b2fa37337a0b4e17",
+      "credits": [
+        {
+          "title": "Ratchet Wrench Fast Multiple",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Explosion in a can",
+          "author": "SamsterBirdies",
+          "url": "https://freesound.org/people/SamsterBirdies/sounds/587887/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "defeat.wav",
+      "recipe": "heavy-fall-onto-empty-crates",
+      "fitSec": 0.68,
+      "sha256": "728a79589b4b50a8dbf8578be73906788eb83e11e645792a1be4c2f0ea0623fc",
+      "credits": [
+        {
+          "title": "Feet Landing On Ground",
+          "author": "elynch0901",
+          "url": "https://freesound.org/people/elynch0901/sounds/464489/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "piece_of_wood_thrown_or_dropped.wav",
+          "author": "vibe_crc",
+          "url": "https://freesound.org/people/vibe_crc/sounds/59319/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Big door creak.wav",
+          "author": "jemburyturner",
+          "url": "https://freesound.org/people/jemburyturner/sounds/273466/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "grass.wav",
+      "recipe": "stride-grass",
+      "sha256": "b3cdc4717d364434a0fad9cb52aa605f1a5363ec964ef9f60f9e9c52e11cdeaf",
+      "credits": [
+        {
+          "title": "Footsteps_Mountain_Boots_Grass_Mono.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/556042/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "boards.wav",
+      "recipe": "stride-hardwood",
+      "sha256": "af51797608182819d4ce417992f57f9f3e1d3ec9efe0211fa19b4415251d9cb3",
+      "credits": [
+        {
+          "title": "Footsteps on wood floor",
+          "author": "IENBA",
+          "url": "https://freesound.org/people/IENBA/sounds/485421/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-24"
+        },
+        {
+          "title": "Walking on wet asphalt",
+          "author": "SpinOpel",
+          "url": "https://freesound.org/people/SpinOpel/sounds/835102/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "jump.wav",
+      "recipe": "melee-swing",
+      "fitSec": 0.235,
+      "sha256": "f474337b53b3d82e0b9c5b81001130b4aeb0718aff04f80174d1ec900203a00e",
+      "credits": []
+    },
+    {
+      "file": "roll.wav",
+      "recipe": "jacket-movement-rustle",
+      "fitSec": 0.37,
+      "sha256": "1d5d84c9d77531c623d59bae4a09c1ab90bebcc8ac44d1200d337a25fff2f377",
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "fall.wav",
+      "recipe": "short-zoom-out-whoosh",
+      "fitSec": 0.52,
+      "sha256": "e33e6aacddedb3b70e9db1bffe70a703580fc81ccd28d5e3bcaf59883274aa7a",
+      "credits": []
+    },
+    {
+      "file": "land.wav",
+      "recipe": "wood-planks-drop-landing-and-recovery",
+      "fitSec": 0.45,
+      "sha256": "667431f382648b7cc2fbf2436d588cc46924929427673e1bc24ef7caa7c8eca7",
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Hiking Boot Footsteps on Wooden Planks",
+          "author": "Fission9",
+          "url": "https://freesound.org/people/Fission9/sounds/521589/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "tuck.wav",
+      "recipe": "wood-planks-short-hop-landing",
+      "fitSec": 0.25,
+      "sha256": "ddcd9648ef0e9562aeb35525e392998cc27b58b694829a889b2c0e7485badf65",
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Hiking Boot Footsteps on Wooden Planks",
+          "author": "Fission9",
+          "url": "https://freesound.org/people/Fission9/sounds/521589/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "jab.wav",
+      "recipe": "light-blade-swish",
+      "fitSec": 0.135,
+      "sha256": "c7a41f0493cfe182713d89936d69e6efb2db936049eca51efce69f2de9c8c42d",
+      "credits": [
+        {
+          "title": "Knife Swing 1_3",
+          "author": "Joao_Janz",
+          "url": "https://freesound.org/people/Joao_Janz/sounds/485267/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "punch.wav",
+      "recipe": "melee-swing",
+      "fitSec": 0.155,
+      "sha256": "3b64fa6557d7cebbed803d85602fc92d37e3e10baf6badac40ab3075f9051590",
+      "credits": []
+    },
+    {
+      "file": "sweep.wav",
+      "recipe": "staff-sweep",
+      "fitSec": 0.32,
+      "sha256": "2727c105908e6e8a64f051bc8f175fdb1e3fa1394f3ac8ff25598da7c4b5aaf3",
+      "credits": [
+        {
+          "title": "WhooshSFX_1.wav",
+          "author": "scotthopkins",
+          "url": "https://freesound.org/people/scotthopkins/sounds/351724/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "cane.wav",
+      "recipe": "blade-checks-on-timber",
+      "fitSec": 0.205,
+      "sha256": "8c1322ac6d577e1244362e14fce36f1f23bd5e3cfb219d1d6a2c47869885686b",
+      "credits": [
+        {
+          "title": "WOODImpt_Large Axe Chopping Small Log_HvD_OwSFX",
+          "author": "Hano_van_Dalen",
+          "url": "https://freesound.org/people/Hano_van_Dalen/sounds/767326/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "fist.wav",
+      "recipe": "flesh-impact",
+      "fitSec": 0.21,
+      "sha256": "669495b3af7b2fb675fed969203aba01718713f83d5ad6908dabf35cefc4c440",
+      "credits": [
+        {
+          "title": "Cabbage being chopped 2.wav",
+          "author": "MessyAcousticApocalypse666",
+          "url": "https://freesound.org/people/MessyAcousticApocalypse666/sounds/594781/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "digging into mud.wav",
+          "author": "Stefan21100190",
+          "url": "https://freesound.org/people/Stefan21100190/sounds/593113/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "heavy.wav",
+      "recipe": "shoulder-checks-a-wooden-jamb",
+      "fitSec": 0.32,
+      "sha256": "93ad9983726208899a068046e4f1e46f8cce8eb77002d253b9f8f0a0fa2607ae",
+      "credits": [
+        {
+          "title": "Feet Landing On Ground",
+          "author": "elynch0901",
+          "url": "https://freesound.org/people/elynch0901/sounds/464489/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "piece_of_wood_thrown_or_dropped.wav",
+          "author": "vibe_crc",
+          "url": "https://freesound.org/people/vibe_crc/sounds/59319/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "hurt.wav",
+      "recipe": "dull-torso-hit-followed-by-cloth",
+      "fitSec": 0.34,
+      "sha256": "20adb73965f2c7674358fc88928ebf9f59413b7c562c9218e42724aa4c8a843e",
+      "credits": [
+        {
+          "title": "Feet Landing On Ground",
+          "author": "elynch0901",
+          "url": "https://freesound.org/people/elynch0901/sounds/464489/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Rustling foliage.WAV",
+          "author": "DDT197",
+          "url": "https://freesound.org/people/DDT197/sounds/445788/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "shield.wav",
+      "recipe": "energy-shield-block",
+      "fitSec": 0.37,
+      "sha256": "2a53c04da43b978ff5c5a98c5bc7750eb70510ab1fd502a8e8e8778b9f5688ce",
+      "credits": [
+        {
+          "title": "Car peels off",
+          "author": "therisingorder",
+          "url": "https://freesound.org/people/therisingorder/sounds/271337/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Chest Lid Latches Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573653/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "parry.wav",
+      "recipe": "steel-parry-and-release",
+      "fitSec": 0.32,
+      "sha256": "72601b1bc91a13ae3622f48254ae622cbe615d8beeced0de856762afe51b010f",
+      "credits": [
+        {
+          "title": "Metal Hit Clang",
+          "author": "dslrguide",
+          "url": "https://freesound.org/people/dslrguide/sounds/321481/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "phone.wav",
+      "recipe": "desk-telephone-bell-ring",
+      "fitSec": 0.45,
+      "sha256": "286313f2ba051dece152bff2e014744d94c09935d5a475f22472a15c002ade74",
+      "credits": [
+        {
+          "title": "Sheep bells.wav",
+          "author": "banasz",
+          "url": "https://freesound.org/people/banasz/sounds/583809/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "update.wav",
+      "recipe": "heavy-arcade-energy-report",
+      "fitSec": 0.53,
+      "sha256": "279c88a6c49315de4038b33e900dae26cc3bcade299ca74bf20cfbeece07ca64",
+      "credits": []
+    },
+    {
+      "file": "heal.wav",
+      "recipe": "healing-spell-bloom",
+      "fitSec": 0.56,
+      "sha256": "3811626cc4d2e97ee8cf1994c76344d03ce65a96fb2b04050ac93b4a82d9a8c1",
+      "credits": []
+    },
+    {
+      "file": "pasta.wav",
+      "recipe": "stirring-a-thick-stew",
+      "fitSec": 0.44,
+      "sha256": "eb9a545e42d61777d87cc2c213f2922db9a6062bf56b5f8d41a46452b74bddbb",
+      "credits": [
+        {
+          "title": "pouring milk in to metal jug.wav",
+          "author": "greatsoundstube",
+          "url": "https://freesound.org/people/greatsoundstube/sounds/628846/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Spreading butter; quick_1-2.aif",
+          "author": "domrodrig",
+          "url": "https://freesound.org/people/domrodrig/sounds/119103/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "fumes.wav",
+      "recipe": "hose-nozzle-short-spray",
+      "fitSec": 0.48,
+      "sha256": "376d446add3bd8ae7fea0fae4e72c6824308dce54564338f7855efee1e3f3cfd",
+      "credits": []
+    },
+    {
+      "file": "shock.wav",
+      "recipe": "close-concussion-wave",
+      "fitSec": 0.56,
+      "sha256": "d69ef08b37b609e8ce83e0902f44ef461bad204f20851272a63138f5e04aa543",
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Distant Gunfire",
+          "author": "iainmccurdy",
+          "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "latch.wav",
+      "recipe": "door-chain-latch-slide",
+      "fitSec": 0.27,
+      "sha256": "d8d7ea9fa5bcd0d526f11015a84a36d22ea72765ca0e52004306cf5f02c8209b",
+      "credits": [
+        {
+          "title": "door lock slide chain rattle.flac",
+          "author": "kyles",
+          "url": "https://freesound.org/people/kyles/sounds/453961/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "door.wav",
+      "recipe": "wooden-drawer-open",
+      "fitSec": 0.34,
+      "pitchShift": -3,
+      "sha256": "4068b5e0d80f00fc5435c2764f2534d7eff0809bb4ef7ee1119c0df7ac20a1fe",
+      "credits": [
+        {
+          "title": "Furniture - Drawers open & close",
+          "author": "Vrymaa",
+          "url": "https://freesound.org/people/Vrymaa/sounds/802695/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "boardsalt.wav",
+      "recipe": "indoor-hardwood-shoe-step",
+      "fitSec": 0.3,
+      "sha256": "883f216d7b4c430cf081fe9e601a0e621a6733d8558269ea6c80e6f89ba14168",
+      "credits": [
+        {
+          "title": "Footsteps on wood floor",
+          "author": "IENBA",
+          "url": "https://freesound.org/people/IENBA/sounds/485421/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "grassalt.wav",
+      "recipe": "grass-footstep",
+      "fitSec": 0.32,
+      "sha256": "68a01e202750a2ab2caa168eb3580580483fdbd13ef1749398c92687f2cf1237",
+      "credits": [
+        {
+          "title": "Footsteps_Mountain_Boots_Grass_Mono.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/556042/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "skitter.wav",
+      "recipe": "bare-foot-on-dry-farm-boards",
+      "fitSec": 0.19,
+      "sha256": "d0a94916efa2fc4b82f124e5e658d88accca57f8a1b2a5eaeedd019be0c20d5d",
+      "credits": [
+        {
+          "title": "Footsteps on wood floor",
+          "author": "IENBA",
+          "url": "https://freesound.org/people/IENBA/sounds/485421/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "rattle.wav",
+      "recipe": "tin-cup-rolling-to-a-stop",
+      "fitSec": 0.42,
+      "sha256": "5f98e2bda8db785a390ba5a2e735e6c09e3b78d2bd0c101e11630f0f663a0c55",
+      "credits": [
+        {
+          "title": "Glass jar - Open & close",
+          "author": "Vrymaa",
+          "url": "https://freesound.org/people/Vrymaa/sounds/734624/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "level.wav",
+      "recipe": "checkpoint-save-cue",
+      "fitSec": 0.5,
+      "sha256": "2c9600b5476ccc691fbfef4f58b44f9320286bb1cefe135b15add46291787738",
+      "credits": []
+    },
+    {
+      "file": "rush.wav",
+      "recipe": "blink-teleport",
+      "fitSec": 0.39,
+      "sha256": "b5c82efe6a0b266c906d8454d3d6c1151915262a61d56332e755b0b6e9f01fba",
+      "credits": []
+    },
+    {
+      "file": "clink.wav",
+      "recipe": "ceramic-cup-catches-a-spoon",
+      "fitSec": 0.32,
+      "sha256": "b0a96f95797179a1ac4fb5db3f612253171178409c09ba8304c48f9e3a073d1d",
+      "credits": [
+        {
+          "title": "Ceramic_Mug_Cup.wav",
+          "author": "Jamitch2",
+          "url": "https://freesound.org/people/Jamitch2/sounds/344704/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Spreading butter; quick_1-2.aif",
+          "author": "domrodrig",
+          "url": "https://freesound.org/people/domrodrig/sounds/119103/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "splash.wav",
+      "recipe": "shallow-water-burst",
+      "fitSec": 0.48,
+      "sha256": "3603d62e95d887b2eb7d91c59d9e5e89f269f7b2b41424d25ea40c70abf55ceb",
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Splashing Footsteps Shallow Water",
+          "author": "ChristopherJngs",
+          "url": "https://freesound.org/people/ChristopherJngs/sounds/861369/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "tap.wav",
+      "recipe": "skateboard-deck-tail-tap",
+      "fitSec": 0.18,
+      "sha256": "59001c35db4fd01cd58b5aa06664de0f7e9afc818abbf38d9d252cac5a4ea21d",
+      "credits": [
+        {
+          "title": "Footsteps on wood floor",
+          "author": "IENBA",
+          "url": "https://freesound.org/people/IENBA/sounds/485421/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "slide.wav",
+      "recipe": "wood-planks-braking-skid-to-a-stop",
+      "fitSec": 0.36,
+      "sha256": "44f95738b164079e312c6f76eea6dfabacb2c9218e19ecd6b45e5c419e018556",
+      "credits": [
+        {
+          "title": "Hiking Boot Footsteps on Wooden Planks",
+          "author": "Fission9",
+          "url": "https://freesound.org/people/Fission9/sounds/521589/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "shut.wav",
+      "recipe": "room-door-slam",
+      "fitSec": 0.27,
+      "sha256": "2564f730716d4216278b076cd9d03f3af127c3efab14dd2af6eeb0b88b0d9a2a",
+      "credits": [
+        {
+          "title": "Door slamming",
+          "author": "MonteFlorSounds",
+          "url": "https://freesound.org/people/MonteFlorSounds/sounds/847114/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "pad.wav",
+      "recipe": "scanner-focus-acquired",
+      "fitSec": 0.38,
+      "sha256": "d071e2c17bf28b2623747a909d040f8352537f7f7ef78956376f4e3ccc657aa1",
+      "credits": []
+    },
+    {
+      "file": "warp.wav",
+      "recipe": "portal-unfold",
+      "fitSec": 0.64,
+      "sha256": "416f853372f9594dd3117a67f7c641881910407c58fd5e6d85a23f34fce1b87c",
+      "credits": [
+        {
+          "title": "Squeaking tram departing.wav",
+          "author": "dersinnsspace",
+          "url": "https://freesound.org/people/dersinnsspace/sounds/417657/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Chest Lid Latches Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573653/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "arrive.wav",
+      "recipe": "portal-snap-closed",
+      "fitSec": 0.43,
+      "sha256": "ecd4b5105b2a64d32c1d00100ede22ec9795454eaae111410e17166b251eda0b",
+      "credits": [
+        {
+          "title": "Tent Fabric Blow in Light Wind.wav",
+          "author": "bmacphail",
+          "url": "https://freesound.org/people/bmacphail/sounds/569538/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Chest Lid Latches Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573653/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "table.wav",
+      "recipe": "loose-plank-lowered-onto-beam",
+      "fitSec": 0.32,
+      "sha256": "b4af4b5edc76b2db8578e05f53dcc8c76238aa6249eda12b0f84549cfcfa8cbe",
+      "credits": [
+        {
+          "title": "piece_of_wood_thrown_or_dropped.wav",
+          "author": "vibe_crc",
+          "url": "https://freesound.org/people/vibe_crc/sounds/59319/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Chest Lid Close.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573648/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "barrel.wav",
+      "recipe": "wooden-barrel-turned-onto-its-side",
+      "fitSec": 0.41,
+      "sha256": "6e3183d8982fe10ec0ade088ebb8454419696d75550b719064fb02d3e4c3ea7d",
+      "credits": [
+        {
+          "title": "Big door creak.wav",
+          "author": "jemburyturner",
+          "url": "https://freesound.org/people/jemburyturner/sounds/273466/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Chest Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573654/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "piece_of_wood_thrown_or_dropped.wav",
+          "author": "vibe_crc",
+          "url": "https://freesound.org/people/vibe_crc/sounds/59319/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "bump.wav",
+      "recipe": "chisel-tapping-soft-wood",
+      "fitSec": 0.26,
+      "sha256": "a6c212a426d4ef0fcf1e0a80dcb1f3a1aaf834a21858b4dc55d178a69b7a1824",
+      "credits": [
+        {
+          "title": "WOODImpt_Large Axe Chopping Small Log_HvD_OwSFX",
+          "author": "Hano_van_Dalen",
+          "url": "https://freesound.org/people/Hano_van_Dalen/sounds/767326/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "splinters.wav",
+      "recipe": "wooden-crate-smash",
+      "fitSec": 0.46,
+      "sha256": "9be29c24d43ade4c6dd2ccf0c7a1322a773c4302a1ce7635f20c31d62a1cfafb",
+      "credits": [
+        {
+          "title": "snd_box_smash.wav",
+          "author": "gristi",
+          "url": "https://freesound.org/people/gristi/sounds/562189/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "glass.wav",
+      "recipe": "jar-shatter-on-tile",
+      "fitSec": 0.48,
+      "sha256": "11764efec59d60579236cfd04ac2b83a19ded922edf4a6e5d3de45c6ddb41672",
+      "credits": [
+        {
+          "title": "Glass Breaking.wav",
+          "author": "21100375",
+          "url": "https://freesound.org/people/21100375/sounds/593135/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "bag.wav",
+      "recipe": "seed-packet-rustle",
+      "fitSec": 0.22,
+      "sha256": "d85761978125d77616012a56bb7adcced62dc202cc02eb7a87b9466b4249cbae",
+      "credits": [
+        {
+          "title": "A paper bag filled with tea 1",
+          "author": "fthgurdy",
+          "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "rip.wav",
+      "recipe": "cardboard-box-crush",
+      "fitSec": 0.38,
+      "sha256": "6035d346adaf09f86fd537dd798d574954cfa943a8b2d0a9ff0470461640cf01",
+      "credits": [
+        {
+          "title": "Smack",
+          "author": "Joecrazy3193",
+          "url": "https://freesound.org/people/Joecrazy3193/sounds/458648/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "shot.wav",
+      "recipe": "bottle-cork-pull",
+      "fitSec": 0.23,
+      "sha256": "3f4ef604cffc003b9bdfcedc469d83c50f8a40237b9f870d760bea6ff1d725fa",
+      "credits": [
+        {
+          "title": "Squeaky cork pull",
+          "author": "Kinoton",
+          "url": "https://freesound.org/people/Kinoton/sounds/347353/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "spin.wav",
+      "recipe": "duel-air-whistle",
+      "fitSec": 0.52,
+      "sha256": "5d77f495546eb58c66d56fcb12a5e96e8373e36b01cdb101b9b6f0e5103810f0",
+      "credits": [
+        {
+          "title": "Knife Swing 1_3",
+          "author": "Joao_Janz",
+          "url": "https://freesound.org/people/Joao_Janz/sounds/485267/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "crumb.wav",
+      "recipe": "cracking-dry-bread-crust",
+      "fitSec": 0.21,
+      "sha256": "959210ae90cca46941b46d55b93d4dab1be1048c2be5b453b770d8cc22c39ff0",
+      "credits": [
+        {
+          "title": "Egg shell crunching",
+          "author": "greenlinker",
+          "url": "https://freesound.org/people/greenlinker/sounds/757512/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Plants or Straw hay - dried cereals",
+          "author": "Vrymaa",
+          "url": "https://freesound.org/people/Vrymaa/sounds/734643/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Object Snapping",
+          "author": "CheatinSloth",
+          "url": "https://freesound.org/people/CheatinSloth/sounds/738787/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "sprout.wav",
+      "recipe": "tennis-ball-hard-court-drop",
+      "fitSec": 0.19,
+      "sha256": "f9f5c81c6a800a4f4433a149858f68e6d619c7e44469b7240ddb7a5048a0d806",
+      "credits": [
+        {
+          "title": "bola de tenis caindo.wav",
+          "author": "Negraovictor",
+          "url": "https://freesound.org/people/Negraovictor/sounds/394355/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "pin.wav",
+      "recipe": "metal-tin-opened-with-a-tool",
+      "fitSec": 0.29,
+      "sha256": "d6d6eb7dbdbad8ca8d780dd70ffd38df5160a5f54c01353d34889f21778ab099",
+      "credits": [
+        {
+          "title": "Spreading butter; quick_1-2.aif",
+          "author": "domrodrig",
+          "url": "https://freesound.org/people/domrodrig/sounds/119103/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Glass lid on.wav",
+          "author": "BillyPalmer",
+          "url": "https://freesound.org/people/BillyPalmer/sounds/434999/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Opening_Jar_Pop.wav",
+          "author": "vcspran",
+          "url": "https://freesound.org/people/vcspran/sounds/344607/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "throw.wav",
+      "recipe": "pneumatic-dart-launch",
+      "fitSec": 0.26,
+      "sha256": "87a4ca4ad900a112726dac4244aff5ed7e490aadb502087dd65d4208d8acb113",
+      "credits": []
+    },
+    {
+      "file": "boom.wav",
+      "recipe": "grenade-explosion",
+      "fitSec": 0.78,
+      "sha256": "1cb6b3858ceceb276a064291944259bb188114a87ee633a7fe38b24b06bd72fe",
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Concrete Breaks Several Denoised",
+          "author": "loganzsound",
+          "url": "https://freesound.org/people/loganzsound/sounds/843339/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "tin.wav",
+      "recipe": "steel-drum-burst",
+      "fitSec": 0.47,
+      "sha256": "569487e12cd74df82a66695a719d97aa267fa708c2d6087d91693bebeb94b833",
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Scrap metal dropping / crashing",
+          "author": "SamsterBirdies",
+          "url": "https://freesound.org/people/SamsterBirdies/sounds/587443/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "fuse.wav",
+      "recipe": "radar-warning-beep",
+      "fitSec": 0.32,
+      "sha256": "2a0fbb9b921eb204210fe83a21e75be33cb75adb08cd085b441ef410140307e3",
+      "credits": []
+    },
+    {
+      "file": "lemon.wav",
+      "recipe": "arcade-cracker-pop",
+      "fitSec": 0.31,
+      "sha256": "d73ed39fb6d2995efbcbd1b2f30cb6ab1324151f30918ba609801aedac147338",
+      "credits": []
+    },
+    {
+      "file": "wind.wav",
+      "recipe": "dry-grass-wind-loop",
+      "sha256": "17c37f0eb563499e8f4fcb211e7f30569b15159e81506a2057fa2014e675469a",
+      "credits": [
+        {
+          "title": "Dry Grasses in Wind",
+          "author": "flumpytripod",
+          "url": "https://freesound.org/people/flumpytripod/sounds/845415/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "file": "fire.wav",
+      "recipe": "campfire-crackle-loop",
+      "sha256": "c68255be9cd5ee202b2be828cbbf4737b3d60bae6a0c4aaf724bbc324d6b8665",
+      "credits": [
+        {
+          "title": "Fire_Burning_03.flac",
+          "author": "wwstudioswastaken",
+          "url": "https://freesound.org/people/wwstudioswastaken/sounds/624425/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-25"
+        },
+        {
+          "title": "Fireplace wood crackling",
+          "author": "Sadiquecat",
+          "url": "https://freesound.org/people/Sadiquecat/sounds/707262/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "file": "water.wav",
+      "recipe": "trickle-into-irrigation-loop",
+      "sha256": "258cb9fc73b17e6dba779523e953e1550485952c30814abb4b477f02fd7ee49e",
+      "credits": []
+    },
+    {
+      "file": "pulse.wav",
+      "recipe": "low-health-heartbeat-loop",
+      "sha256": "26a23ae475b669c96d93537e1d3d95f669a054c09b0471698933ed0ba8405949",
+      "credits": []
+    },
+    {
+      "file": "bark.wav",
+      "recipe": "dog-double-bark",
+      "sha256": "780808b53d4b5dee656f504891d591b2656d884fbfae934d634cde534a1fc4ac",
+      "credits": [
+        {
+          "title": "Dog Double Bark",
+          "author": "Jace",
+          "url": "https://freesound.org/people/Jace/sounds/155309/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "subbass.wav",
+      "recipe": "arcade-kill-confirm-padded-bass-punch",
+      "sha256": "5cce817cf7b5f7a47c5d5b32d9f8c4dd89e73e0acea3e79f2cfd4761f27f2dfb",
+      "credits": [],
+      "arguments": "--size 0.94 --punch 0.88 --speed 0.76"
+    },
+    {
+      "file": "bassdown.wav",
+      "recipe": "fictional-arc-blade-emergency-power-down",
+      "sha256": "9511f86e70f662a998f16189eed3bc91b291ca246ffc6fe3ddddb28883defd1e",
+      "credits": [
+        {
+          "title": "Car peels off",
+          "author": "therisingorder",
+          "url": "https://freesound.org/people/therisingorder/sounds/271337/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 0.87"
+    },
+    {
+      "file": "cork.wav",
+      "recipe": "suppressed-sidearm-shot",
+      "sha256": "fc077cc90a119565dc238bd098bda5470b35787e6b697690ae4a1718b463eb19",
+      "credits": [
+        {
+          "title": "Baretta_22_ pistol _shots_1",
+          "author": "TheGreenEyedGhost",
+          "url": "https://freesound.org/people/TheGreenEyedGhost/sounds/707777/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Pump Action Shotgun Reload",
+          "author": "AugustSandberg",
+          "url": "https://freesound.org/people/AugustSandberg/sounds/508746/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.26 --punch 0.6"
+    },
+    {
+      "file": "dumpling.wav",
+      "recipe": "arcade-scattergun-exterior-short-barrel",
+      "sha256": "819914c7fb3657d46ee9ab5dde1545939f40e492ff9bccb9e898d733faeadbc4",
+      "credits": [
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.14"
+    },
+    {
+      "file": "flipflop.wav",
+      "recipe": "melee-swing",
+      "sha256": "10d23398d816ee7b9b9f243cec696e4a32e746cdd0a82da47ce0639cae05194c",
+      "credits": [],
+      "arguments": "--speed 1.3"
+    },
+    {
+      "file": "slap.wav",
+      "recipe": "close-palm-slap-with-wet-tail",
+      "sha256": "6b0106b8a0ed432e4a40deb50dd72f3a7873f1feff2cfe7fcf6b99b3ea893013",
+      "credits": [
+        {
+          "title": "Cabbage being chopped 2.wav",
+          "author": "MessyAcousticApocalypse666",
+          "url": "https://freesound.org/people/MessyAcousticApocalypse666/sounds/594781/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Rustling foliage.WAV",
+          "author": "DDT197",
+          "url": "https://freesound.org/people/DDT197/sounds/445788/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Feet Landing On Ground",
+          "author": "elynch0901",
+          "url": "https://freesound.org/people/elynch0901/sounds/464489/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "bubbles.wav",
+      "recipe": "potion-bottle-fizz",
+      "sha256": "d59ea1ed9a9818afec6cedcfc47c1d16e4d45bee9e2462cb888694022229c23a",
+      "credits": [],
+      "arguments": "--speed 1.45"
+    },
+    {
+      "file": "spark.wav",
+      "recipe": "electrical-arc-snap",
+      "sha256": "ab52d19136f785a6a9f3080e1d4d20a92cf332cfdf1a337b5e0a4e3fefdadfca",
+      "credits": [],
+      "arguments": "--speed 1.4"
+    },
+    {
+      "file": "reload.wav",
+      "recipe": "prop-sidearm-reload-short-slider-and-seat",
+      "sha256": "95b916bb7886cca64508840d67c4d24d2e600758d8196e1627b9117fec7748d5",
+      "credits": [
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "mechanism.mp3",
+          "author": "Rhulk",
+          "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.2"
+    },
+    {
+      "file": "ping.wav",
+      "recipe": "headshot-feedback-single-bright-notch",
+      "sha256": "40c23dec1c5bfdfb465c886335a8bce8dc2a3d071bae5be7603f479d7f274c62",
+      "credits": []
+    },
+    {
+      "file": "ticket.wav",
+      "recipe": "arcade-sidearm-dry-paper-target-report",
+      "sha256": "40541a6ff44a117662437636cd881c94394f685db62c01d91c88b36c481d895a",
+      "credits": [
+        {
+          "title": "Baretta_22_ pistol _shots_1",
+          "author": "TheGreenEyedGhost",
+          "url": "https://freesound.org/people/TheGreenEyedGhost/sounds/707777/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "A paper bag filled with tea 1",
+          "author": "fthgurdy",
+          "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.24"
+    },
+    {
+      "file": "seeds.wav",
+      "recipe": "compact-carbine-shot",
+      "sha256": "41513822cd8a8aacd6a2a8701b18bc00912ee081025a389b6ec7ed94f7868681",
+      "credits": [
+        {
+          "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+          "author": "felix.blume",
+          "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.44"
+    },
+    {
+      "file": "scanner.wav",
+      "recipe": "beam-cutter-strike",
+      "sha256": "ee22ec24fef03ee35ef808fd30927e30657f7c555c032fecd9a355c0bd2d26ce",
+      "credits": [],
+      "arguments": "--speed 1.5"
+    },
+    {
+      "file": "frost.wav",
+      "recipe": "ice-chip-fallout",
+      "sha256": "2caff4ab50ee306256565e7dab77c5d58451878406f6fc02e0d00624478a1597",
+      "credits": [],
+      "arguments": "--speed 1.48"
+    },
+    {
+      "file": "kettle.wav",
+      "recipe": "pneumatic-launcher-practice-report",
+      "sha256": "49a86f43de082551c77d13f07bdc60a614e90eb983757f77a5a569ce38659735",
+      "credits": [
+        {
+          "title": "Cannon Fires, Take 3, Quarter Speed, Debris",
+          "author": "CHallSmith",
+          "url": "https://freesound.org/people/CHallSmith/sounds/870746/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.19"
+    },
+    {
+      "file": "airmail.wav",
+      "recipe": "paper-storyboard-flip",
+      "sha256": "8169636d94b9e5f6d0a4a4ff9a927fd4abfbf982f13271d0bd2c558cf468a72e",
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "A paper bag filled with tea 1",
+          "author": "fthgurdy",
+          "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.56"
+    },
+    {
+      "file": "receipt.wav",
+      "recipe": "coin-counter-count-batch",
+      "sha256": "a170b9347ab1daacea23f026e551cb5056ca450cc2066fc5bdabd4de8f38acac",
+      "credits": [
+        {
+          "title": "Keyboard Typing 001.wav",
+          "author": "ristooooo1",
+          "url": "https://freesound.org/people/ristooooo1/sounds/539146/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+          "author": "DBS_Sounds",
+          "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Steel Drawer Open & Close",
+          "author": "The_Isot_is_Back",
+          "url": "https://freesound.org/people/The_Isot_is_Back/sounds/643502/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.1"
+    },
+    {
+      "file": "clock.wav",
+      "recipe": "clockwork-prop-wind-and-unlatch",
+      "sha256": "bd9a59f623d19230e27c9107cd27615c4b10a840bd67e2feeb86c0e480515766",
+      "credits": [
+        {
+          "title": "Ratchet Wrench Fast Multiple",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.57"
+    },
+    {
+      "file": "rail.wav",
+      "recipe": "marksman-rifle-close-dry-report",
+      "sha256": "26f925f4a5df4d34393fcac17b239f7c45b8f1ac00dec46a41c4b3515789684f",
+      "credits": [
+        {
+          "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+          "author": "felix.blume",
+          "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Distant Gunfire",
+          "author": "iainmccurdy",
+          "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Tank Tread",
+          "author": "77Pacer",
+          "url": "https://freesound.org/people/77Pacer/sounds/425271/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.27"
+    },
+    {
+      "file": "magnet.wav",
+      "recipe": "gravity-projector-shot",
+      "sha256": "97a4c9d65225896c5927b23f0d2759f9af67556fadb3e6f56fad7ce40319362b",
+      "credits": [],
+      "arguments": "--speed 1.12"
+    },
+    {
+      "file": "satellite.wav",
+      "recipe": "ion-blaster-shot",
+      "sha256": "2d1a1c3be4547f8241e67a42a3ea50f9fff33fceac4e79c0d3f76ff110d423d8",
+      "credits": [],
+      "arguments": "--speed 1.33"
+    },
+    {
+      "file": "salute.wav",
+      "recipe": "arcade-missile-compact-ignition-snap",
+      "sha256": "eaca771479323479518325dc173c792589e0cdd2342e6eb82b6bfd3f0667df80",
+      "credits": [
+        {
+          "title": "Cannon Fires, Take 3, Quarter Speed, Debris",
+          "author": "CHallSmith",
+          "url": "https://freesound.org/people/CHallSmith/sounds/870746/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 1.24"
+    },
+    {
+      "file": "menufocus.wav",
+      "recipe": "menu-focus-tap",
+      "sha256": "1d3d5ad6e49e8d026c0d742e4f710551afce469f19171f70a2e3f77069a24268",
+      "credits": [],
+      "arguments": "--speed 0.94"
+    },
+    {
+      "file": "menuok.wav",
+      "recipe": "menu-confirm-pluck",
+      "sha256": "fd52b5c517eb0cb093d0779513b6b0fb42461be5ce3ab549485e0eedc281cc88",
+      "credits": [],
+      "arguments": "--speed 1.05 --pitchShift=-2"
+    },
+    {
+      "file": "menuback.wav",
+      "recipe": "menu-cancel-release",
+      "sha256": "c2e63af6f284b21f6107a5c3b704f653add8e4faabba77bc18b95e33d8e3f9af",
+      "credits": [],
+      "arguments": "--speed 0.92"
+    },
+    {
+      "file": "menublock.wav",
+      "recipe": "map-table-boundary-bump",
+      "sha256": "e2c8605b1b8b8d28d4d838270b77b496821e0453dcacb21f8055be2b8bde35f2",
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ],
+      "arguments": "--speed 0.78"
+    },
+    {
+      "file": "meadow.wav",
+      "recipe": "rustling-oat-field-loop",
+      "sha256": "1543aed8d4331fe27d94b51d164f1a206452eacc7a2692582aac3084e1de27c7",
+      "credits": [
+        {
+          "title": "Plants or Straw hay - dried cereals",
+          "author": "Vrymaa",
+          "url": "https://freesound.org/people/Vrymaa/sounds/734643/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "file": "sparrows.wav",
+      "recipe": "sparrows-in-a-garden-hedge-loop",
+      "sha256": "7f75c1e5aeda5b1ea1371e37d96033efe36065578072827c94fc2081976bc3e7",
+      "credits": [
+        {
+          "title": "Rustling foliage.WAV",
+          "author": "DDT197",
+          "url": "https://freesound.org/people/DDT197/sounds/445788/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "House sparrow.wav",
+          "author": "straget",
+          "url": "https://freesound.org/people/straget/sounds/404663/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    }
+  ]
+}
