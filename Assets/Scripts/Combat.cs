@@ -87,7 +87,7 @@ public partial class Abdrogalik {
         hero.hp=Math.Min(hero.max,hero.hp+hearts);
     }
     void Push(Body e,double a,double dist) {
-        if(e.type is FloorMine or SushiBox) return;
+        if(e.type is FloorMine or SushiBox or OilBoss || e.type==Screw && e.fuse>0) return;
         if(e.type is Speaker or Neighbor) dist*=.2;
         if(Giant(e.type) || e.type==PinkBear) dist*=.28;
         for(double d=0;d<dist;d+=3) MoveBody(e,a,Math.Min(3,dist-d));
@@ -96,8 +96,8 @@ public partial class Abdrogalik {
     double MealHeal=>Has(5)?1.5:1;
     int PoisonDamage=>Has(Toxin)?24:12;
     void Strike(Body e,double n,double a,double push=0,double stun=0) {
-        if(e.hp<=0) return;
-        ShowStrike(StrikeRow.Spark,e.x,e.y-(e.type is Speaker or Neighbor?26:10),16,a);
+        if(e.hp<=0 || e.type==Screw && e.fuse>0) return;
+        ShowStrike(StrikeRow.Spark,e.x,e.y-(IsBoss(e.type)?26:10),16,a);
         double beforeHit=e.hp;
         if(e.type==Medic && e.snack?.healing==true) {
             e.cast=0;e.snack.Rest(.81);e.t=1.28;
@@ -108,7 +108,7 @@ public partial class Abdrogalik {
         n*=HitMultiplier;
         DealDamage(e,n);
         if(e.hp<beforeHit) ImpactFeedback(e,n,a);
-        if(e.type!=Speaker || (BarFraction(e)>0 && e.speaker.refill<=0)) e.stun=Math.Max(e.stun,e.type is Speaker or Neighbor?stun*.2:stun);
+        if(e.type!=Speaker || (BarFraction(e)>0 && e.speaker.refill<=0)) e.stun=Math.Max(e.stun,IsBoss(e.type)?stun*.2:stun);
         if(push>0) Push(e,a,push);
     }
     void Swing(HitKind kind) {

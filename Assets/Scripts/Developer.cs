@@ -16,7 +16,8 @@ public partial class Abdrogalik {
         "«Кириешки» с беконом","Лимонка","Чёрный русский","Бегущий сухарик",
         "Бекон XXL","Сметана и лук XXL","Сыр XXL","Шпрот-снайпер","Бифидок","Семки-рикошетки","Злой сосед",
         "Сосиска в тесте","Вино в пакетике","Фудзияма суши","Мини-суши","Мина",
-        "Жуткая кукла","Розовый мишка","Призрак","Redbox"};
+        "Жуткая кукла","Розовый мишка","Призрак","Redbox",
+        "Дрон-самолёт","FPV-дрон","Клапан","Затворка","Гайка","Шуруп","Болты","Мазут"};
 
     void ResetDeveloperOptions() {
         devOpen=devInvulnerable=devBounds=devStats=false;
@@ -57,7 +58,7 @@ public partial class Abdrogalik {
             SelectBuildTab(BuildTab.Weapons);
             return;
         }
-        if(type!=EntryId && type!=ApartmentId) DeveloperWarp(plan.FindIndex(n=>n.type==type));
+        if(type is not (EntryId or ApartmentId or IndustrialId)) DeveloperWarp(plan.FindIndex(n=>n.type==type));
     }
 
     void GrantArsenal() {
@@ -67,7 +68,7 @@ public partial class Abdrogalik {
     }
 
     // Search near the target, keeping feet on the floor and away from other bodies.
-    Vector2Int? RoomSpot(int target,Vector2Int near,int radius,int separation) {
+    Vector2Int? RoomSpot(int target,Vector2Int near,int radius,int separation,Body moving=null) {
         var area=interiors[target];
         int best=int.MaxValue;
         Vector2Int? spot=null;
@@ -79,7 +80,7 @@ public partial class Abdrogalik {
             if(Shaped(target) && !decking.Exists(rect=>rect.Contains(p+new Vector2Int(0,15)))) continue;
             bool Overlaps(Body b,int gap) => (b.x-x)*(b.x-x)+(b.y-y)*(b.y-y)<(b.r+radius+gap)*(b.r+radius+gap);
             if(separation>0 && Overlaps(hero,separation)) continue;
-            if(occupants[target].Exists(e=>Overlaps(e,separation>0?4:24))) continue;
+            if(occupants[target].Exists(e=>e!=moving && Overlaps(e,separation>0?4:24))) continue;
             best=d; spot=p;
         }
         return spot;
@@ -188,7 +189,7 @@ public partial class Abdrogalik {
         }
         if(Button(608,15,168,"Закрыть",false,true,34)) devOpen=false;
         void Destination(int i,int y) {
-            if(InApartment) {
+            if(UsesTemplates) {
                 int id=flat.shortcuts[i];
                 int width=760/flat.shortcuts.Length;
                 if(Button(24+i*width,y,width-8,RoomName(id))) DeveloperWarp(id);
@@ -217,6 +218,11 @@ public partial class Abdrogalik {
                 devOpen=false;
                 LoadLocation("Bath");
             }
+            if(Button(24,417,752,"Промзона   ·   Мазут")) {
+                devDestination=IndustrialId;
+                devOpen=false;
+                LoadLocation("Bath");
+            }
         } else {
             Heading(52,$"№{room+1}   {RoomName(room)}      Сердца {hero.hp:0.#}/{hero.max:0}      Урон {damage}      Монеты {coins}      Враги {foes.Count}");
             for(int i=0;i<devTabs.Length;i++)
@@ -237,7 +243,7 @@ public partial class Abdrogalik {
                 if(Button(404,311,182,"× 1",devSpeed==1)) devSpeed=1;
                 if(Button(594,311,182,"× 2",devSpeed==2)) devSpeed=2;
                 Heading(360,"Быстрый переход");
-                for(int i=0;i<(InApartment?flat.shortcuts.Length:devDestinations.Length);i++) Destination(i,394);
+                for(int i=0;i<(UsesTemplates?flat.shortcuts.Length:devDestinations.Length);i++) Destination(i,394);
             } else if(devTab==4) {
                 const int perPage=15;
                 int pages=(weapons.Length+perPage-1)/perPage;

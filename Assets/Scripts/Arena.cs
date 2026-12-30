@@ -14,7 +14,7 @@ public partial class Abdrogalik {
         return Ground(p.x*PitchX+dx,p.y*PitchY+dy);
     }
     RectInt RoomBounds(int index) {
-        if(InApartment) return interiors[index];
+        if(UsesTemplates) return interiors[index];
         var o=origins[index];
         return randomizeRooms && index==bossRoom?
             new RectInt(o.x-ArenaX,o.y-ArenaY,ArenaCell,ArenaCell):

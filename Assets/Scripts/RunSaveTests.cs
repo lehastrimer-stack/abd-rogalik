@@ -10,7 +10,8 @@ public partial class Abdrogalik {
     bool RunSaveTest() {
         var args=Environment.GetCommandLineArgs();
         if(!Application.isBatchMode || !args.Contains("--test-save")) return false;
-        bool write=args.Contains("--write-save"), apartment=args.Contains("--second-floor");
+        bool write=args.Contains("--write-save");
+        var target=args.Contains("--third-floor")?Location.Industrial:args.Contains("--second-floor")?Location.Apartment:Location.Bath;
         try {
             if(village) {
                 if(saveTestStage==2) {
@@ -48,13 +49,13 @@ public partial class Abdrogalik {
                 return true;
             }
             if(write) {
-                if(apartment) {
+                for(int index=2;index<=(int)target;index++) {
                     DeveloperWarp(bossRoom); DeveloperClearRoom(); DeveloperWarp(transitionRoom);
                     hero.x=exitDoor.center.x-13; hero.y=exitDoor.center.y; Interact();
-                    if(!InApartment || floorNumber!=2) throw new Exception("Lift");
+                    if(location!=(Location)index || floorNumber!=index) throw new Exception("Lift");
                 }
                 PrepareSaveTest();
-                if(apartment) AutoSave(); else SaveRun();
+                if(UsesTemplates) AutoSave(); else SaveRun();
                 if(ReadSave(savePath)==null) throw new Exception("Cannot read first snapshot");
                 hero.hp=2.5; coins=37;
                 CaptureSaveTest("Before");
@@ -63,7 +64,7 @@ public partial class Abdrogalik {
                 Debug.Log($"PASS: ready for shutdown in room {room}, seed {layoutSeed}, {new FileInfo(savePath).Length} bytes");
             } else if(saveTestStage==1) {
                 CaptureSaveTest("After");
-                CheckSavedRun(apartment);
+                CheckSavedRun(target);
                 DeferLevel();
                 Change(Mode.Pause);
                 coins=38;
@@ -72,7 +73,7 @@ public partial class Abdrogalik {
                 ActivatePause(0);
                 return true;
             } else {
-                if(!recoveredBackup || coins!=37 || room!=bossRoom || hero.hp!=2.5 || InApartment!=apartment)
+                if(!recoveredBackup || coins!=37 || room!=bossRoom || hero.hp!=2.5 || location!=target)
                     throw new Exception("Wrong state after backup recovery");
                 SaveRun();
                 if(ReadSave(savePath+".bak")?.coins!=37) throw new Exception("Lost known good backup");
@@ -100,7 +101,7 @@ public partial class Abdrogalik {
         DeveloperWarp(plan.FindIndex(n=>n.HasChest && !n.hidden));
         OpenChest();
         if(plan[room].loot==null) throw new Exception("Test chest");
-        if(!InApartment) {
+        if(!UsesTemplates) {
             var barrelProp=furniture.First(p=>p.art==barrel);
             furniture.Remove(barrelProp); FillFloor(barrelProp.area,true);
             furniture.First(p=>p.art==table).art=cover;
@@ -109,11 +110,18 @@ public partial class Abdrogalik {
         hero.x=center.x-91.25; hero.y=center.y+7.5;
         var boss=foes.Single();
         boss.hp=123; boss.t=.125;
-        if(!InApartment) {
+        if(!UsesTemplates) {
             boss.speaker??=new SpeakerFight(); boss.speaker.phase=2;
             ReleaseHound(boss);
+        } else if(InIndustrial) {
+            boss.oil.attack=4;
+            CallOilJets(boss);
+            TickOilJets(boss.oil,.25);
+            poisonLeft=.75;
+            poisonTick=.3;
+            poisonPools.Add(new Body(hero.x+10,hero.y,OilBoss){r=OilPoolRadius,t=1.5});
         } else {
-            poisonLeft=.75; winePuddles.Add(new Body(hero.x+10,hero.y){t=1.5});
+            poisonLeft=.75; poisonPools.Add(new Body(hero.x+10,hero.y){t=1.5});
         }
         ObtainWeapon((int)Weapon.Slipper); rounds[(int)weapon]=1;
         weaponRanks[(int)weapon]=3; weaponStats[(int)weapon,0]=2; reloadLeft[(int)weapon]=.45;
@@ -125,12 +133,12 @@ public partial class Abdrogalik {
         shield=1; heartSold=true; mealUsed=true; cd[1]=.9;
         TakeCard(1); TakeCard(6); GiveItem(0); level=5; xp=2; upgradePoints=2;
         OpenUpgrades();
-        if(InApartment) DeferLevel();
+        if(UsesTemplates) DeferLevel();
         coins=31;
     }
 
-    void CheckSavedRun(bool apartment) {
-        if(InApartment!=apartment || floorNumber!=(apartment?2:1) || room!=bossRoom ||
+    void CheckSavedRun(Location target) {
+        if(location!=target || floorNumber!=(int)target || room!=bossRoom ||
            hero.x!=center.x-91.25 || hero.y!=center.y+7.5 || hero.hp!=2.5 || coins!=37 ||
            !heartSold || !mealUsed || shield!=1 || cd[1]!=.9 || level!=5 || xp!=2 || upgradePoints!=2 ||
            !Has(1) || stacks[0]!=1 || !items.Contains(0) || weapon!=Weapon.Slipper || WeaponRank!=3 ||
@@ -143,9 +151,13 @@ public partial class Abdrogalik {
            !roundsInFlight[0].struck.Contains(boss) || fields.Single().source!=roundsInFlight[0] ||
            followups.Single().shot!=roundsInFlight[0] || pendingHits.Single().t!=.5)
             throw new Exception("Lost combat references");
-        if(apartment) {
-            if(poisonLeft!=.75 || winePuddles.Single().t!=1.5 || deferredChoices==null || mode!=Mode.Play)
-                throw new Exception("Lost apartment state");
+        if(UsesTemplates) {
+            if(poisonLeft!=.75 || poisonPools.Single().t!=1.5 || deferredChoices==null || mode!=Mode.Play)
+                throw new Exception("Lost poison or deferred card");
+            if(InIndustrial && (poisonPools[0].type!=OilBoss || poisonTick!=.3 || boss.type!=OilBoss ||
+               boss.oil?.move!=OilMove.Columns || boss.oil.attack!=4 || boss.oil.jets.Count<3 ||
+               Math.Abs(boss.oil.jets[0].left-.51)>.0001 || boss.oil.jets[0].x!=hero.x))
+                throw new Exception("Lost oil jets or toxic trail");
             OpenUpgrades();
         } else if(boss.speaker.phase!=2 || shots.Count!=Hound.points.Length || shots[0].dog!=shots[1].dog ||
                   !furniture.Any(p=>p.art==cover)) throw new Exception("Lost bath state");

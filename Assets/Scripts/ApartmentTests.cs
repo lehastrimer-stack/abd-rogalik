@@ -16,7 +16,7 @@ public partial class Abdrogalik {
             apartmentLaunched=true;
             // Never replace another active run when using the apartment shortcut.
             if(menuSave!=null) {
-                if(menuSave.apartment) ContinueRun();
+                if(menuSave.apartment || menuSave.startedInApartment) ContinueRun();
                 return true;
             }
             devDestination=ApartmentId;
@@ -24,7 +24,7 @@ public partial class Abdrogalik {
         } else if(!village && tour) {
             soundOn=false;showcase=apartmentTour=concert=true;
             rng=new System.Random(538);
-            StartRun(true);
+            StartRun(Location.Apartment);
             trackEvents=true;
         } else if(!village && (preview || test)) {
             try {
@@ -40,7 +40,7 @@ public partial class Abdrogalik {
     void CaptureApartment() {
         soundOn=false;showcase=true;
         rng=new System.Random(538);
-        StartRun(true);
+        StartRun(Location.Apartment);
         var seen=new HashSet<string>();
         foreach(int i in Enumerable.Range(0,plan.Count).OrderByDescending(i=>i==entryRoom)) {
             if(plan[i].HasChest || !seen.Add(flat.rooms[i].kind)) continue;
@@ -81,7 +81,7 @@ public partial class Abdrogalik {
         Advance(95);
         CaptureFrame("Apartment","Slippers");
         Change(Mode.Pause);
-        seenMask=(1<<notes.Length)-1;
+        seenMask=-1;
         OpenBook();bookIndex=Redbox;
         CaptureFrame("Apartment","Bestiary");
         Debug.Log($"PASS: apartment capture, {seen.Count} different interiors");
@@ -318,7 +318,7 @@ public partial class Abdrogalik {
     void TestApartmentFoes() {
         if(!FlatFoeArt || FlatFoeArt.width!=13*64 || FlatFoeArt.height!=(FlatEffectRow+1)*64 ||
             FlatFoeArt.filterMode!=FilterMode.Point || FlatFoeArt.mipmapCount!=1) throw new Exception("Apartment sprites");
-        StartRun(true);
+        StartRun(Location.Apartment);
         int next=0;
         var gate=doors[next][plan[next].links.IndexOf(entryRoom)].center;
         var axis=(interiors[next].center-gate).normalized;
@@ -338,20 +338,20 @@ public partial class Abdrogalik {
         }
         var wine=Set(WineBag,120);
         Advance(100);
-        if(winePuddles.Count<3 || wine.x<=center.x) throw new Exception("No wine trail");
+        if(poisonPools.Count<3 || wine.x<=center.x) throw new Exception("No wine trail");
         Strike(wine,100,0);
-        hero.x=winePuddles[0].x;
-        roll=RollDuration;StepWine(.1);roll=0;
+        hero.x=poisonPools[0].x;
+        roll=RollDuration;StepPoisonPools(.1);roll=0;
         if(poisonLeft!=0) throw new Exception("Poison during dodge");
         Advance(2);hero.y+=60;
         if(DoorsLocked(room) || poisonLeft<=0 || hero.hp!=hero.max) throw new Exception("Missing poison delay");
         Advance(60);
         if(hero.hp!=hero.max-HalfHeart) throw new Exception("No lingering poison");
         Advance(410);
-        if(winePuddles.Count!=0 || poisonLeft>0 || hero.hp!=hero.max-1) throw new Exception("Poison did not expire");
+        if(poisonPools.Count!=0 || poisonLeft>0 || hero.hp!=hero.max-1) throw new Exception("Poison did not expire");
         Set(WineBag,5);Advance(3);
         DeveloperWarp(entryRoom);
-        if(poisonLeft!=0 || winePuddles.Count!=0) throw new Exception("Carried wine into next room");
+        if(poisonLeft!=0 || poisonPools.Count!=0) throw new Exception("Carried wine into next room");
         DeveloperWarp(bossRoom);
         var box=Set(SushiBox,142);
         seenMask=0;
@@ -403,7 +403,7 @@ public partial class Abdrogalik {
         var routes=new HashSet<string>();
         int checkedDoors=0;
         for(int pass=0;pass<1000;pass++) {
-            if(pass<10) StartRun(true);
+            if(pass<10) StartRun(Location.Apartment);
             else PlanApartment();
             routes.Add(string.Join(",",plan.OrderBy(n=>n.cell.x).ThenBy(n=>n.cell.y)
                 .Select(n=>n.cell.ToString()+string.Join("",n.links.Select(j=>plan[j].cell.ToString()).OrderBy(s=>s)))));
@@ -499,14 +499,14 @@ public partial class Abdrogalik {
             hero.x=exitDoor.center.x;hero.y=exitDoor.center.y;
             if(!NearExit) throw new Exception("Stairs");
             coins=9;Interact();
-            if(room!=entryRoom || !InApartment || floorNumber!=2 || coins!=9) throw new Exception("Apartment regeneration");
+            if(room!=entryRoom || !InIndustrial || floorNumber!=3 || coins!=9) throw new Exception("Lift to industrial zone");
         }
         if(routes.Count<900 || templates.Count!=flatCatalog.templates.Length)
             throw new Exception($"Only {routes.Count} layouts and {templates.Count} different templates");
-        Debug.Log($"PASS: apartment, 1000 floors, {routes.Count} distinct routes, {templates.Count} templates, {checkedDoors} door crossings, secret room, landing, bell and restart");
+        Debug.Log($"PASS: apartment, 1000 floors, {routes.Count} distinct routes, {templates.Count} templates, {checkedDoors} door crossings, secret room, landing, bell and lift");
         TestApartmentFoes();
         rng=new System.Random(538);
-        StartRun(true);
+        StartRun(Location.Apartment);
         for(int frame=0;frame<TourFrames;frame++) ApartmentTourFrame(frame);
         if(!TourCleared) throw new Exception($"Apartment tour: {RoomName(room)}, {hero.x}/{hero.y}, {mode} HP {hero.hp}, {weapon}, coins {coins}, boss {occupants[bossRoom].FirstOrDefault()?.hp ?? 0}");
         Debug.Log($"PASS: apartment tour, trade, door, full fight and stairs with {weapon}, {coins} coins, {hero.hp} hearts left");

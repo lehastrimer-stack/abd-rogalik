@@ -24,7 +24,7 @@ public partial class Abdrogalik {
     void Illuminate(RectInt area,Vector2 from,Vector2 to) {
         const int fade=40;
         int left=area.x-10, right=area.xMax+10;
-        int top=area.y-(InApartment?56:32), bottom=area.yMax+10;
+        int top=area.y-(UsesTemplates?56:32), bottom=area.yMax+10;
         var axis=to-from;
         float lengthSquared=axis.sqrMagnitude;
         if(lengthSquared>0) axis/=lengthSquared;
@@ -64,7 +64,7 @@ public partial class Abdrogalik {
 
     void DrawRoomFog(float s) {
         if(!roomFog) roomFog=new Material(Resources.Load<Shader>("RoomFog"));
-        roomFog.SetFloat("_Ambient",InApartment?.81f:.65f);
+        roomFog.SetFloat("_Ambient",UsesTemplates?.81f:.65f);
         BindLighting();
         if(fogDirty) {
             if(!visibilityMap || visibilityMap.width!=fogWidth || visibilityMap.height!=fogHeight) {

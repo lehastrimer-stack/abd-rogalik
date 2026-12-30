@@ -17,6 +17,11 @@ public partial class Abdrogalik {
         e.facing=y<0?(x<0?3:2):(x<0?1:0);
     }
     void EnemyStep(Body e,double dt) {
+        if(e.type is PlaneDrone or FpvDrone or OilBoss) return;
+        if(IndustrialFoe(e.type)) {
+            if((int)(e.anim*4)!=(int)((e.anim-dt)*4)) Sound(Fx.Clink,.12f,e,.83f);
+            return;
+        }
         if(e.type==Ghost) return;
         if(e.type is Neighbor or PinkBear) {
             if((int)(e.anim*4)!=(int)((e.anim-dt)*4))
@@ -74,6 +79,14 @@ public partial class Abdrogalik {
         if(e.cast<=0) e.t=can?1.55:1.9;
     }
     void DeathArt(Body e) {
+        if(e.type==OilBoss) { OilDown(e);return; }
+        if(IndustrialFoe(e.type)) {
+            Sound(Fx.Tin,.4f,e,e.type==Shutter?.71f:1.04f);
+            LeaveBody(e);
+            Scatter(e.x,e.y,Scrap.Metal,9,27);
+            ShowStrike(StrikeRow.Spark,e.x,e.y-12,21);
+            return;
+        }
         if(ApartmentFoe(e.type)) {
             if(e.type is not (Ghost or Sushi or FloorMine)) LeaveBody(e);
             Sound(e.type switch {WineBag=>Fx.Splash,Ghost=>Fx.Fumes,FloorMine=>Fx.Tin,
@@ -168,6 +181,8 @@ public partial class Abdrogalik {
         float s=scale;
         Graphics.DrawTexture(new Rect(((float)e.x-CameraX-(float)e.r-2)*s,((float)e.y-CameraY+32)*s,(float)(2*e.r+4)*s,4*s),
             artem,new Rect(409/1408f,4/1000f,17/1408f,4/1000f),0,0,0,0);
+        if(e.type==OilBoss) { DrawOilBoss(e);return; }
+        if(IndustrialFoe(e.type)) { DrawIndustrialFoe(e);return; }
         if(ApartmentFoe(e.type)) { DrawApartmentFoe(e);return; }
         if(NewSnack(e.type)) { DrawNewSnack(e);return; }
         switch(e.type) {
@@ -221,7 +236,8 @@ public partial class Abdrogalik {
             else Frame(Bag(b.type),b.x,b.y,frame,(b.type==Bacon?16:11)+b.facing,48,48,35);
         }
         foreach(var shot in shots) {
-            if(shot.type==Neighbor) DrawSlipper(shot);
+            if(IndustrialFoe(shot.type) || shot.type==OilBoss) DrawIndustrialShot(shot);
+            else if(shot.type==Neighbor) DrawSlipper(shot);
             else if(ApartmentFoe(shot.type)) DrawApartmentShot(shot);
             else if(NewSnack(shot.type)) DrawSnackBullet(shot.type,shot.x,shot.y,(float)shot.angle*Mathf.Rad2Deg);
             else DrawBassShot(shot);

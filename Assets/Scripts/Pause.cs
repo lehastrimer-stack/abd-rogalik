@@ -25,7 +25,7 @@ public partial class Abdrogalik {
         switch(menuPage) {
             case MenuPage.Restart:
                 if(village) { ForgetRun(); hero=null; OpenYard(); }
-                else StartRun(startedInApartment);
+                else StartRun(startingLocation);
                 break;
             case MenuPage.Yard: LoadLocation("Village");break;
             case MenuPage.Title:

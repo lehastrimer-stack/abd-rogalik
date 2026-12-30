@@ -16,6 +16,7 @@ public partial class Abdrogalik : MonoBehaviour {
         public int facing,burst,type,pattern,frost;
         public SpeakerFight speaker;
         public SnackState snack;
+        [System.Runtime.Serialization.OptionalField] public OilFight oil;
         public bool fleeing;
 
         public Body(double x,double y,int type=0) {
@@ -23,12 +24,16 @@ public partial class Abdrogalik : MonoBehaviour {
             r=type switch {
                 Neighbor or PinkBear=>15, Speaker=>16, SushiBox=>13, Sushi=>4, Redbox=>11,
                 Sausage or WineBag or Doll or Ghost or FloorMine=>8,
+                OilBoss=>18, PlaneDrone=>12, FpvDrone or Screw=>7,
+                Valve or Shutter=>11, HexNut or Bolts=>9,
                 _=>Giant(type)?17:type==Sprat?6:NewSnack(type)?9:6
             };
             max=hp=type switch {
                 Neighbor=>NeighborHealth,Speaker=>SpeakerHealth, Hooch=>48,Green=>62,Bacon=>55,
                 BaconXL=>250,OnionXL=>210,CheeseXL=>230,Sprat=>46,Medic=>38,Sunflower=>42,
                 Sausage=>54,WineBag=>42,SushiBox=>82,Sushi=>8,FloorMine=>12,
+                OilBoss=>OilHealth,PlaneDrone=>88,FpvDrone=>38,Valve=>96,
+                Shutter=>126,HexNut=>74,Screw=>58,Bolts=>78,
                 Doll=>42,PinkBear=>168,Ghost=>36,Redbox=>88,_=>36
             };
         }
@@ -98,15 +103,17 @@ public partial class Abdrogalik : MonoBehaviour {
     const double HalfHeart=.5;
     bool LowHealth => hero.hp<=1;
 
-    bool mealUsed,startedInApartment;
+    enum Location { Bath=1, Apartment, Industrial }
+    Location startingLocation,location;
+    bool mealUsed;
     int floorNumber;
 
-    void StartRun(bool apartment=false,int? resumeSeed=null) {
+    void StartRun(Location start=Location.Bath,int? resumeSeed=null) {
         if(!resumeSeed.HasValue && hero!=null) ForgetRun();
-        startedInApartment=apartment;
+        startingLocation=start;
         ResetDeveloperOptions();
         ResetWeapons();
-        floorNumber=0;
+        floorNumber=(int)start-1;
         hallDeck.Clear();
         hero=new Body(0,0){hp=StartingHearts,max=StartingHearts};
         speed=94; damage=BaseDamage; delay=cooldown[0]; level=1; xp=coins=upgradePoints=0;
@@ -114,11 +121,11 @@ public partial class Abdrogalik : MonoBehaviour {
         chestItems.Clear();
         comboCount=shield=0; pepperTime=0; Array.Clear(stacks,0,stacks.Length);
         owned.Clear(); items.Clear();
-        EnterFloor(apartment,resumeSeed);
+        EnterFloor(start,resumeSeed);
     }
 
     // Only the layout, room effects, ammunition and per-floor charges reset here.
-    void EnterFloor(bool apartment=false,int? resumeSeed=null) {
+    void EnterFloor(Location destination=Location.Bath,int? resumeSeed=null) {
         if(savePath!=null) {
             layoutSeed=resumeSeed??rng.Next();
             rng=new Random(layoutSeed);
@@ -134,8 +141,9 @@ public partial class Abdrogalik : MonoBehaviour {
         for(int i=1;i<rounds.Length;i++) rounds[i]=weapons[i].capacity;
         doorbell.Stop();
         flat=null;
-        if(apartment) {
-            BuildApartment();
+        location=destination;
+        if(destination!=Location.Bath) {
+            BuildTemplateFloor();
         } else {
             PrepareLayout();
             room=entryRoom;
@@ -227,7 +235,11 @@ public partial class Abdrogalik : MonoBehaviour {
     void Interact() {
         if(UseFurniture() || DoorsLocked(room)) return;
         if(NearPirate) { OpenTrade();return; }
-        if(NearExit) {EnterFloor(apartment:true);return;}
+        if(NearExit) {
+            if(InIndustrial) Change(Mode.Win);
+            else EnterFloor(InApartment?Location.Industrial:Location.Apartment);
+            return;
+        }
         if(NearLoot) PickUpLoot();
         else if(NearChest) OpenChest();
         else if(!BuyNearbyStock() && NearShop) Change(Mode.Shop);
@@ -286,8 +298,8 @@ public partial class Abdrogalik : MonoBehaviour {
         if(mode!=Mode.Play) return;
         StepCoins((float)dt);
         hero.t-=dt;
-        // Wine can still poison the hero after the last enemy dies.
-        if(winePuddles.Count>0 || poisonLeft>0) StepWine(dt);
+        // All overlapping toxic pools share a single poison timer.
+        if(poisonPools.Count>0 || poisonLeft>0) StepPoisonPools(dt);
         for(int i=0;i<4;i++) cd[i]=Math.Max(0,cd[i]-dt);
         if(firing) Attack(0);
         // A sushi box can add pieces. They get their first turn on the next tick.
@@ -313,9 +325,11 @@ public partial class Abdrogalik : MonoBehaviour {
             if(e.hp<beforeBurn && e.tickFlash<=0 && e.flash==0) {
                 e.tickFlash=.31;e.flash=.048;
             }
-            if(e.hp<=0 || e.stun>0) continue;
+            if(e.hp<=0) continue;
+            if(e.oil!=null) TickOilJets(e.oil,dt);
+            if(e.stun>0) continue;
             double x=e.x,y=e.y;
-            EnemyTick(e,e.chilled>0?dt*(e.type is Speaker or Neighbor?.84:.53):dt);
+            EnemyTick(e,e.chilled>0?dt*(IsBoss(e.type)?.84:.53):dt);
             if(x!=e.x || y!=e.y) {
                 e.anim+=dt; Face(e,e.x-x,e.y-y);
                 EnemyStep(e,dt);

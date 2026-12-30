@@ -8,8 +8,8 @@ public partial class Abdrogalik {
     const double BearReach=54, DollRush=.38, DollSpeed=290;
     const int MaxSushi=12, SushiPerBurst=6;
     const double MineTrigger=43, MineRadius=57, MineDelay=.8;
-    const double WineLifetime=3.6, WinePoisonTime=1.65;
-    readonly List<Body> winePuddles=new();
+    const double WineLifetime=3.6, PoolPoisonTime=1.65;
+    readonly List<Body> poisonPools=new();
     double poisonLeft,poisonTick;
 
     static double FlatWindup(int type)=>type switch {
@@ -65,8 +65,8 @@ public partial class Abdrogalik {
         }
     }
 
-    void ClearWine() {
-        winePuddles.Clear();
+    void ClearPoisonPools() {
+        poisonPools.Clear();
         poisonLeft=poisonTick=0;
     }
 
@@ -74,20 +74,20 @@ public partial class Abdrogalik {
         if(e.Dist(hero)>10) MoveBody(e,Chase(e,hero),43*dt);
         if((e.t-=dt)>0) return;
         e.t=.36;
-        foreach(var pool in winePuddles) {
-            if(pool.Dist(e)>3) continue;
+        foreach(var pool in poisonPools) {
+            if(pool.type==OilBoss || pool.Dist(e)>3) continue;
             pool.t=WineLifetime;
             return;
         }
-        winePuddles.Add(new Body(e.x,e.y){r=14,t=WineLifetime});
+        poisonPools.Add(new Body(e.x,e.y){r=14,t=WineLifetime});
         Sound(Fx.Splash,.21f,e,.8f,.3f);
     }
 
-    void StepWine(double dt) {
+    void StepPoisonPools(double dt) {
         bool touching=false;
-        for(int i=winePuddles.Count-1;i>=0;i--) {
-            var pool=winePuddles[i];
-            if((pool.t-=dt)<=0) {winePuddles.RemoveAt(i);continue;}
+        for(int i=poisonPools.Count-1;i>=0;i--) {
+            var pool=poisonPools[i];
+            if((pool.t-=dt)<=0) {poisonPools.RemoveAt(i);continue;}
             if(!Dodging && hero.Dist(pool)<pool.r && ClearLine(pool,hero,0)) touching=true;
         }
         // Overlapping pools refresh one poison timer. Leaving a puddle does
@@ -97,7 +97,7 @@ public partial class Abdrogalik {
                 poisonTick=.48;
                 Sound(Fx.Fumes,.29f,hero,.88f);
             }
-            poisonLeft=WinePoisonTime;
+            poisonLeft=PoolPoisonTime;
         }
         if(poisonLeft<=0) return;
         poisonLeft=Math.Max(0,poisonLeft-dt);

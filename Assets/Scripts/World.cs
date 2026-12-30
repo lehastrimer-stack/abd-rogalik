@@ -42,7 +42,9 @@ public partial class Abdrogalik {
             fadeRemaining=enteringBath?1:0;
             enteringBath=false;
             if(RestoreOnArrival()) return;
-            StartRun(devDestination==ApartmentId);
+            StartRun(devDestination switch {
+                IndustrialId=>Location.Industrial,ApartmentId=>Location.Apartment,_=>Location.Bath
+            });
             ApplyDeveloperStart();
             return;
         }

@@ -132,6 +132,10 @@ public partial class Abdrogalik {
         float fire=0,water=0;
         bool playing=live && mode==Mode.Play && !Teleporting && fadeRemaining<=0;
         if(playing && soundOn) {
+            if(InIndustrial) {
+                fire=room==bossRoom?.65f:.33f;
+                water=room==bossRoom?.87f:.2f;
+            }
             foreach(var p in furniture) {
                 if(p.art!=stove && p.art!=tub) continue;
                 var c=p.area.center;
@@ -141,7 +145,7 @@ public partial class Abdrogalik {
                 else water=Mathf.Max(water,near);
             }
         }
-        FadeBed(windBed,live && outside && mode!=Mode.Pause?.28f*(1-FadeAlpha):0);
+        FadeBed(windBed,live && outside && mode!=Mode.Pause?.28f*(1-FadeAlpha):playing && InIndustrial?.08f:0);
         FadeBed(fireBed,fire*.105f);
         FadeBed(waterBed,water*.095f);
         FadeBed(pulseBed,playing && LowHealth && foes.Count>0?.19f:0);
@@ -152,6 +156,7 @@ public partial class Abdrogalik {
         if(step==(int)(before*11/3) || walkTime<=0) return;
         bool alt=(step&1)!=0;
         if(village) Sound(alt?Fx.Grass:Fx.GrassAlt,.57f);
+        else if(InIndustrial) Sound(alt?Fx.Clink:Fx.Tap,.16f,null,alt?.79f:.92f);
         else {
             Sound(alt?Fx.Boards:Fx.BoardsAlt,alt?.24f:.31f);
             if(!alt && !actionArt) Sound(Fx.Tap,.16f,null,1.14f);

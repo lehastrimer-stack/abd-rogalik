@@ -31,7 +31,8 @@ public partial class Abdrogalik {
         } else {
             if(sandboxRun || args.Any(a=>a.StartsWith("--preview-") ||
                a.StartsWith("--test") || a is "--concert" or "--sample" or "--apartment-tour")) return;
-            savePath=Path.Combine(Application.persistentDataPath,Application.isEditor?"run-editor.sav":"run.sav");
+            string slot=args.Contains("--industrial")?"run-industrial": "run";
+            savePath=Path.Combine(Application.persistentDataPath,slot+(Application.isEditor?"-editor.sav":".sav"));
         }
         if(village) RefreshSave();
     }

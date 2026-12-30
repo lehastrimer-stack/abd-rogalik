@@ -57,6 +57,7 @@ public partial class Abdrogalik {
 
     void Start() {
         if(RunSaveTest()) return;
+        if(IndustrialLaunch()) return;
         if(ApartmentLaunch()) return;
         if(nativePreview) {PrepareNativePreview();return;}
         concert=Environment.GetCommandLineArgs().Contains("--concert");
@@ -179,6 +180,7 @@ public partial class Abdrogalik {
             TestFloorFeatures();
             TestDeferredUpgrades();
             TestApartment();
+            TestIndustrial();
             if(!TestReset()) throw new Exception("Reset");
             if(!TestRoute()) throw new Exception($"Run failed: room {room}, hp {hero.hp}, mode {mode}");
             testStage=2;

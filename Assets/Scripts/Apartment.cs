@@ -19,17 +19,20 @@ public partial class Abdrogalik {
     }
     [Serializable] struct FlatBlock { public int x,y,w,h,rise; }
     [Serializable] struct FlatLight { public int x,y,radius; public bool day; }
-    sealed class ApartmentLayout {
+    sealed class TemplateLayout {
         public FlatTemplate[] rooms;
         public int[] shortcuts;
-        public int balcony;
+        public int balcony=-1;
         public Vector2Int bench;
     }
 
-    ApartmentLayout flat;
+    TemplateLayout flat;
     FlatCatalog flatCatalog;
-    bool InApartment=>flat!=null;
-    string RoomName(int i)=>InApartment?flat.rooms[i].name:rooms[plan[i].type];
+    bool InApartment=>location==Location.Apartment;
+    bool InIndustrial=>location==Location.Industrial;
+    bool UsesTemplates=>flat!=null;
+    string RoomAssets=>InIndustrial?"Industrial/":"Apartment/";
+    string RoomName(int i)=>UsesTemplates?flat.rooms[i].name:rooms[plan[i].type];
 
     void PlanApartment() {
         int min=Math.Max(12,minRooms);
@@ -45,7 +48,7 @@ public partial class Abdrogalik {
         if(bay.y<0) foreach(var n in plan) n.cell.y++;
         secretRoom=-1;
         if(randomizeRooms) AttachSecret();
-        flat=new ApartmentLayout{
+        flat=new TemplateLayout{
             rooms=new FlatTemplate[plan.Count],
             balcony=balcony,
             shortcuts=new[]{entryRoom,shop,balcony,bossRoom,transitionRoom}
@@ -85,7 +88,16 @@ public partial class Abdrogalik {
                 deck.AddRange(flatCatalog.templates.Where(t=>kinds.Contains(t.kind)).OrderBy(_=>rng.Next()));
         }
 
-        // A wider column and row keep the larger neighbor's room clear.
+        ArrangeTemplateRooms(ApartmentId,left,right);
+        // Distinguish the two half-width slots on the integer grid as well.
+        foreach(var n in plan) n.cell.x*=2;
+        plan[left].cell.x--;
+        plan[right].cell.x++;
+    }
+
+    // Both floors reserve a wider row and column around the boss arena.
+    void ArrangeTemplateRooms(int roomType,int left=-1,int right=-1) {
+        var a=flat.rooms;
         var boss=plan[bossRoom].cell;
         var extra=new Vector2Int((a[bossRoom].w-400)/2,(a[bossRoom].h-240)/2);
         origins=new Vector2Int[plan.Count];
@@ -93,7 +105,7 @@ public partial class Abdrogalik {
         mapWidth=mapHeight=0;
         for(int i=0;i<plan.Count;i++) {
             var n=plan[i];var t=a[i];
-            if(!n.HasChest && i!=shop) n.type=ApartmentId;
+            if(!n.HasChest && n.type!=ShopId) n.type=roomType;
             n.shape=rng.Next(1000000);
             var mid=new Vector2Int(238+n.cell.x*460+extra.x*(1+Math.Sign(n.cell.x-boss.x)),
                 184+n.cell.y*324+extra.y*(1+Math.Sign(n.cell.y-boss.y)));
@@ -103,10 +115,6 @@ public partial class Abdrogalik {
             mapWidth=Math.Max(mapWidth,bounds.xMax+16);
             mapHeight=Math.Max(mapHeight,bounds.yMax+16);
         }
-        // Distinguish the two half-width slots on the integer grid as well.
-        foreach(var n in plan) n.cell.x*=2;
-        plan[left].cell.x--;
-        plan[right].cell.x++;
     }
 
     void PlaceApartmentFoes() {
@@ -162,14 +170,16 @@ public partial class Abdrogalik {
         FillFloor(walk,true);
     }
 
-    void BuildApartment() {
+    void BuildTemplateFloor() {
         ResetCombat(); InvalidatePaths();
         if(generated) { generated.gameObject.SetActive(false); Destroy(generated.gameObject); }
         LoadDungeonArt();
         furniture.Clear(); walls.Clear(); decking.Clear(); passages.Clear();
         pits.Clear(); bridges.Clear(); corners.Clear(); hallFloor.Clear();
         merchant=null; teleportTarget=-1;
-        PlanApartment();
+        if(InIndustrial) PlanIndustrial();
+        else PlanApartment();
+        flatFront=null;
         room=entryRoom;
         floor=new bool[mapWidth,mapHeight];
         occupants=new List<Body>[plan.Count];
@@ -178,7 +188,7 @@ public partial class Abdrogalik {
         for(int i=0;i<plan.Count;i++) {
             var t=flat.rooms[i];
             var b=interiors[i];
-            if(!t.art) t.art=Resources.Load<Texture2D>("Apartment/"+t.key);
+            if(!t.art) t.art=Resources.Load<Texture2D>(RoomAssets+t.key);
             occupants[i]=new List<Body>();
             gateOpening[i]=new float[plan[i].links.Count];
             doors[i]=new RectInt[plan[i].links.Count];
@@ -193,9 +203,12 @@ public partial class Abdrogalik {
         var end=interiors[transitionRoom];
         exitDoor=new RectInt(end.xMax-34,(int)end.center.y-19,34,38);
         foes=occupants[room];
-        SetUpPirate();
-        SetUpNeighbor();
-        PlaceApartmentFoes();
+        if(InIndustrial) PlaceIndustrialFoes();
+        else {
+            SetUpPirate();
+            SetUpNeighbor();
+            PlaceApartmentFoes();
+        }
         PrepareRewards();
         plan[room].visited=true;visitedCount=1;
         hero.x=center.x=interiors[room].center.x;

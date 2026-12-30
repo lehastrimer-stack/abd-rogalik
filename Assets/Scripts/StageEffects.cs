@@ -29,6 +29,9 @@ public partial class Abdrogalik {
         return (3-2*t)*t*t;
     }
     static void DealDamage(Body e,double amount) {
+        if(e.type==OilBoss) amount*=1-OilArmor(e);
+        if(e.type==Shutter && e.cast>0) amount*=.15;
+        if(e.type==Screw && e.fuse>0) return;
         if(e.type!=Speaker) {e.hp-=amount;return;}
         var f=e.speaker??=new SpeakerFight();
         if(f.refill>0) return;

@@ -61,7 +61,7 @@ public partial class Abdrogalik {
         PixelCanvas.DrawTexture(new Rect((full?HudX:HudWidth-w)*s,full?HudY*s:0,w*s,h*s),minimap);
         PixelCanvas.color=color;
         if(!full) {
-            if(InApartment && revealTime<2.8f) {
+            if(UsesTemplates && revealTime<2.8f) {
                 var name=RoomName(room);
                 float fade=mapOpacity*Mathf.Clamp01((2.8f-revealTime)*2);
                 int labelWidth=name.Length*6+10;
@@ -71,12 +71,12 @@ public partial class Abdrogalik {
             }
             return;
         }
-        if(InApartment) {
+        if(UsesTemplates) {
             DevFill(new Rect((HudX+157)*s,(HudY+9)*s,166*s,19*s),devInk);
-            PixelText(new Rect((HudX+157)*s,(HudY+9)*s,166*s,19*s),"КВАРТИРА БАБКИ МЫШПА",10*s,devGold);
+            PixelText(new Rect((HudX+157)*s,(HudY+9)*s,166*s,19*s),InIndustrial?"ПРОМЗОНА":"КВАРТИРА БАБКИ МЫШПА",10*s,devGold);
         }
         string status=DoorsLocked(room) || roll>0?"Телепорт недоступен":
-            !ActivePad(room)?"Телепорт включается…":hover>=0?RoomName(hover):InApartment?RoomName(room):"";
+            !ActivePad(room)?"Телепорт включается…":hover>=0?RoomName(hover):UsesTemplates?RoomName(room):"";
         PixelText(new Rect((HudX+30)*s,(HudY+295)*s,420*s,21*s),status,10*s,hover<0?Color.white:devMint);
     }
 
@@ -153,7 +153,7 @@ public partial class Abdrogalik {
             // Leave room for the player marker when standing in the middle.
             if(Math.Abs(px-x)<9 && Math.Abs(py-y)<8) x+=px<x?8:-8;
             int symbol=plan[i].type;
-            if(InApartment) symbol=i==flat.balcony?ShopId:i==bossRoom?BossId:
+            if(UsesTemplates) symbol=i==flat.balcony?ShopId:i==bossRoom?BossId:
                 i==transitionRoom?TransitionId:i==entryRoom?EntryId:symbol;
             switch(symbol) {
                 case ShopId: Shop(x,y);break;
@@ -175,7 +175,7 @@ public partial class Abdrogalik {
                 case TransitionId: case EntryId:
                     Box(x-2,y-2,5,5,new Color32(107,244,126,255));Box(x-1,y-1,3,3,dark);break;
             }
-            if(ActivePad(i) && plan[i].type<ShopId && TryLanding(i,out var pad)) {
+            if(ActivePad(i) && (plan[i].type<ShopId || InIndustrial && symbol==IndustrialId) && TryLanding(i,out var pad)) {
                 x=X(pad.x);y=Y(pad.y);
                 var glow=new Color32(135,255,131,255);
                 Box(x-2,y-2,5,5,dark);

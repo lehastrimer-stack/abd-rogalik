@@ -57,7 +57,7 @@ public partial class Abdrogalik {
         }
         if(e.marked>0) {
             var c=weapons[(int)Weapon.Paint].color;
-            double y=e.y-(e.type==Speaker?85:FoeHeight(e.type)+9+SnackLift(e));
+            double y=e.y-(e.type==Speaker?85:TargetHeight(e)+9);
             Ring(e.x,y,5,1,12,c);
             WorldPixel(e.x,y,3,Color.white);
             Glow(e.x,y,12,c,.6f);

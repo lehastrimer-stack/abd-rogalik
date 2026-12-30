@@ -13,6 +13,8 @@ public partial class Abdrogalik {
         Speaker or Neighbor=>59, Hooch or Black=>30, Runner=>9, Sprat=>17,
         Sausage=>39, WineBag=>32, SushiBox=>27, Sushi=>12, FloorMine=>11,
         Doll=>34, PinkBear=>50, Ghost=>33, Redbox=>36,
+        PlaneDrone=>39, FpvDrone=>34, Valve=>33, Shutter=>34,
+        HexNut=>26, Screw=>34, Bolts=>30, OilBoss=>88,
         _=>Giant(type)?62:NewSnack(type)?34:17
     };
     static readonly Color32[] snackInk={

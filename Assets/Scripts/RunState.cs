@@ -18,6 +18,9 @@ public partial class Abdrogalik {
     sealed class RunState {
         [NonSerialized] public bool fromBackup;
         public bool yard,apartment,startedInApartment,mealUsed,heartSold;
+        // Keep version-one bath and apartment saves readable, including direct starts.
+        [System.Runtime.Serialization.OptionalField] public bool industrial,startedInIndustrial;
+        public Location Destination=>industrial?Location.Industrial:apartment?Location.Apartment:Location.Bath;
         public int seed,floorNumber,room,level,xp,upgradePoints,coins,damage,shield,comboCount,shopGun;
         public Mode screen;
         public Body hero;
@@ -76,7 +79,9 @@ public partial class Abdrogalik {
         if(village) return s;
         s.screen=mode is Mode.Level or Mode.Shop or Mode.Trade?mode:Mode.Play;
         s.seed=layoutSeed; s.random=rng; s.floorNumber=floorNumber; s.room=room;
-        s.apartment=InApartment; s.startedInApartment=startedInApartment;
+        s.apartment=InApartment; s.industrial=InIndustrial;
+        s.startedInApartment=startingLocation==Location.Apartment;
+        s.startedInIndustrial=startingLocation==Location.Industrial;
         s.rooms=plan.ToArray(); s.occupants=occupants; s.gates=gateOpening;
         s.props=furniture.Select(p=>new SavedProp {
             index=p.layoutIndex,x=p.area.x,y=p.area.y,wear=p.wear,vx=p.vx,vy=p.vy,travel=p.travel,
@@ -99,7 +104,7 @@ public partial class Abdrogalik {
         s.basicLock=basicLock; s.jab=jab; s.recoil=recoil; s.barrelAngle=barrelAngle; s.spin=spin;
         s.scanLeft=scanLeft; s.scanTicks=scanTicks; s.scanTarget=scanTarget;
         s.signalPhase=signalPhase; s.bankHits=bankHits; s.activeMagnets=activeMagnets;
-        s.poisonLeft=poisonLeft; s.poisonTick=poisonTick; s.puddles=winePuddles;
+        s.poisonLeft=poisonLeft; s.poisonTick=poisonTick; s.puddles=poisonPools;
         s.shots=shots; s.hits=pendingHits; s.missiles=missiles; s.vents=vents;
         s.bursts=bursts; s.cream=cream; s.rounds=roundsInFlight; s.fields=fields;
         s.casts=casts; s.recording=recording; s.followups=followups;
@@ -151,7 +156,7 @@ public partial class Abdrogalik {
             picked=true; yardTime=s.yardTime; entryTime=s.entryTime;
             Change(Mode.Yard);
         } else {
-            StartRun(s.apartment,s.seed);
+            StartRun(s.Destination,s.seed);
             RestoreFloor(s);
         }
         hero=s.hero;
@@ -176,7 +181,8 @@ public partial class Abdrogalik {
                !a.links.SequenceEqual(b.links) || s.gates[i].Length!=a.links.Count)
                 throw new InvalidDataException("Floor layout changed");
         }
-        rng=s.random; floorNumber=s.floorNumber; startedInApartment=s.startedInApartment;
+        rng=s.random; floorNumber=s.floorNumber;
+        startingLocation=s.startedInIndustrial?Location.Industrial:s.startedInApartment?Location.Apartment:Location.Bath;
         plan.Clear(); plan.AddRange(s.rooms);
         occupants=s.occupants; gateOpening=s.gates; room=s.room; foes=occupants[room];
         center.x=origins[room].x+240; center.y=origins[room].y+135;
@@ -209,7 +215,7 @@ public partial class Abdrogalik {
         void Restore<T>(List<T> target,IEnumerable<T> saved) { target.Clear(); target.AddRange(saved); }
         Restore(shots,s.shots); Restore(pendingHits,s.hits); Restore(missiles,s.missiles);
         Restore(vents,s.vents); Restore(bursts,s.bursts); Restore(cream,s.cream);
-        Restore(winePuddles,s.puddles); Restore(roundsInFlight,s.rounds); Restore(fields,s.fields);
+        Restore(poisonPools,s.puddles); Restore(roundsInFlight,s.rounds); Restore(fields,s.fields);
         Restore(casts,s.casts); Restore(recording,s.recording); Restore(followups,s.followups);
         Restore(strikeEffects,s.strikes); Restore(gunEffects,s.effects);
         brokenSpeaker=s.brokenSpeaker; brokenAt=s.brokenAt;

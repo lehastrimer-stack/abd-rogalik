@@ -4,12 +4,12 @@ using UnityEngine;
 public partial class Abdrogalik {
     Texture2D flatFront,flatSide,flatSill,flatWalk;
 
-    void DrawApartment(float s) {
+    void DrawTemplateFloor(float s) {
         if(!flatFront) {
-            flatFront=Resources.Load<Texture2D>("Apartment/Front");
-            flatSide=Resources.Load<Texture2D>("Apartment/Side");
-            flatSill=Resources.Load<Texture2D>("Apartment/Sill");
-            flatWalk=Resources.Load<Texture2D>("Apartment/Walk");
+            flatFront=Resources.Load<Texture2D>(RoomAssets+"Front");
+            flatSide=Resources.Load<Texture2D>(RoomAssets+"Side");
+            flatSill=Resources.Load<Texture2D>(RoomAssets+"Sill");
+            flatWalk=Resources.Load<Texture2D>(RoomAssets+"Walk");
         }
         int cx=CameraX,cy=CameraY-34;
         Rect ScreenRect(int x,int y,int w,int h)=>new((x-cx)*s,(y-cy)*s,w*s,h*s);
@@ -22,8 +22,8 @@ public partial class Abdrogalik {
             if(plan[i].hidden || plan[j].hidden || !plan[i].visited && !plan[j].visited) continue;
             var a=pair.Key;
             if(a.xMax<cx || a.x>=cx+ViewWidth || a.yMax<cy || a.y>=cy+ViewHeight) continue;
-            PixelCanvas.Fill(ScreenRect(a.x-4,a.y-4,a.width+8,a.height+8),new Color32(44,23,26,255));
-            PixelCanvas.Fill(ScreenRect(a.x-3,a.y-3,a.width+6,a.height+6),new Color32(136,78,50,255));
+            PixelCanvas.Fill(ScreenRect(a.x-4,a.y-4,a.width+8,a.height+8),InIndustrial?devInk:new Color32(44,23,26,255));
+            PixelCanvas.Fill(ScreenRect(a.x-3,a.y-3,a.width+6,a.height+6),InIndustrial?new Color32(117,134,137,255):new Color32(136,78,50,255));
             var pos=ScreenRect(a.x,a.y,a.width,a.height);
             if(a.height==FlatDoorWidth) {
                 var old=PixelCanvas.matrix;
@@ -48,8 +48,7 @@ public partial class Abdrogalik {
                 int x=gate.x,y=gate.y;
                 if(back) {
                     Paint(flatFront,x-6,b.y-45);
-                    // The lacquered panel swings towards its hinge. Beyond the
-                    // lintel the hall carpet is visible through the opening.
+                    // Reveal the walkway as the front panel slides back.
                     if(gap==0) continue;
                     int length=b.y-interiors[j].yMax;
                     PixelCanvas.DrawTextureWithTexCoords(ScreenRect(x,b.y-56,FlatDoorWidth,56),flatWalk,new Rect(0,0,1,56f/length));
@@ -62,8 +61,9 @@ public partial class Abdrogalik {
                     else Paint(flatSill,x-4,y);
                     if(gap==0) continue;
                     var area=side?ScreenRect(x,y+(38-gap)/2,10,gap):ScreenRect(x+(38-gap)/2,y,gap,10);
-                    PixelCanvas.Fill(area,new Color32(109,67,48,255));
-                    PixelCanvas.Fill(side?ScreenRect(x+4,y+(38-gap)/2,2,gap):ScreenRect(x+(38-gap)/2,y+4,gap,2),new Color32(190,123,65,255));
+                    PixelCanvas.Fill(area,InIndustrial?new Color32(71,86,92,255):new Color32(109,67,48,255));
+                    PixelCanvas.Fill(side?ScreenRect(x+4,y+(38-gap)/2,2,gap):ScreenRect(x+(38-gap)/2,y+4,gap,2),
+                        InIndustrial?devMint:new Color32(190,123,65,255));
                 }
             }
         }
@@ -71,7 +71,7 @@ public partial class Abdrogalik {
 
     // Repaint just the fronts of tall furniture when the player walks
     // behind it. Fade the tallest pieces so the hero is always visible.
-    void DrawApartmentForeground(float s) {
+    void DrawTemplateForeground(float s) {
         var b=interiors[room];
         var t=flat.rooms[room];
         var old=PixelCanvas.color;

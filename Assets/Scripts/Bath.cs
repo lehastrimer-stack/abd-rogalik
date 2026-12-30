@@ -22,7 +22,7 @@ public partial class Abdrogalik {
             var c=doors[i][k].center;
             bool near=Math.Abs(hero.x-c.x)<55 && Math.Abs(hero.y-c.y)<55;
             bool cleared=plan[i].visited && (i!=entryRoom || plan[other].visited);
-            bool open=!DoorsLocked(i) && (near || !InApartment && cleared);
+            bool open=!DoorsLocked(i) && (near || !UsesTemplates && cleared);
             if(near && dt<1 && !Teleporting) {
                 if(open && gateOpening[i][k]==0) SoundAt(Fx.Door,.42f,c.x,c.y);
                 if(!open && gateOpening[i][k]==1) SoundAt(Fx.Shut,.35f,c.x,c.y);
@@ -152,7 +152,7 @@ public partial class Abdrogalik {
             PixelCanvas.DrawTextureWithTexCoords(new Rect(left*s,top*s,area.width*s,area.height*s),tile,
                 new Rect(u,v,tile==post?1:(float)area.width/tile.width,tile==beam?1:(float)area.height/tile.height));
         }
-        if(InApartment) DrawApartment(s);
+        if(UsesTemplates) DrawTemplateFloor(s);
         else DrawBathRooms();
         void DrawBathRooms() {
             foreach(var area in decking) if(Inside(area))
@@ -243,16 +243,18 @@ public partial class Abdrogalik {
             if(ShowGun && !behind) DrawHeldGun(feetX,feetY,s);
         }
         Array.Clear(radiance,0,radiance.Length);
-        if(InApartment) LightApartment();
+        if(InIndustrial) LightIndustrial();
+        else if(InApartment) LightApartment();
         foreach(int i in visibleRooms)
             if(plan[i].visited && plan[i].type==BossId) DrawAmps(i);
-            else if(!InApartment && randomizeRooms && i==transitionRoom && plan[i].visited) DrawLift(i);
+            else if(!UsesTemplates && randomizeRooms && i==transitionRoom && plan[i].visited) DrawLift(i);
         DrawDebris(false);
         foreach(int i in visibleRooms) {
-            if(plan[i].visited && !InApartment) DrawWaystone(i,s);
+            if(plan[i].visited && !InApartment && (!InIndustrial || Cleared(i))) DrawWaystone(i,s);
         }
         DrawSnackFloor();
         DrawApartmentHazards();
+        DrawIndustrialHazards();
         DrawWaveMarkers(s);
         DrawFields();
         DrawCasts();
@@ -261,7 +263,9 @@ public partial class Abdrogalik {
         actors.Clear();
         if(fallRemaining<=0 && !HeroInTransit) actors.Add(hero);
         actors.AddRange(foes);
-        actors.Sort((a,b)=>a.y.CompareTo(b.y));
+        // Keep the hero visible when crossing the tall boss or rolling through its pool.
+        static double Depth(Body actor)=>actor.type==OilBoss?actor.y-100:actor.y;
+        actors.Sort((a,b)=>Depth(a).CompareTo(Depth(b)));
         foreach(var prop in furniture) {
             var area=prop.area;
             var art=prop.art;
@@ -283,7 +287,7 @@ public partial class Abdrogalik {
                     new Color32(250,220,171,255),(float)(actor.flash*10));
             }
         }
-        if(InApartment) DrawApartmentForeground(s);
+        if(UsesTemplates) DrawTemplateForeground(s);
         DrawFloorCoins(s);
         if(poisonLeft>0) Frame(FlatFoeArt,hero.x,hero.y-35,7,FlatEffectRow,64,64,32);
         DrawShortCircuit();
@@ -300,12 +304,17 @@ public partial class Abdrogalik {
         PixelCanvas.BeginGroup(new Rect(offset.x-HudX*s,offset.y-HudY*s,HudWidth*s,HudHeight*s));
         if((mode==Mode.Play && !keys.Contains(KeyCode.Tab)) || mode==Mode.Dead || mode==Mode.Win)
             DrawHearts(s);
+        if(InIndustrial && mode==Mode.Win) {
+            DevFill(new Rect((HudWidth/2-85)*s,32*s,170*s,23*s),devInk);
+            PixelText(new Rect((HudWidth/2-85)*s,32*s,170*s,23*s),"ПРОМЗОНА ЗАЧИЩЕНА",10*s,devGold);
+        }
         if(mode==Mode.Play && fallRemaining<=0) {
             DrawMinimap(s);
             if(!keys.Contains(KeyCode.Tab)) {
                 DrawWeaponHud(s);
                 DrawSpeakerHud(s);
                 if(InApartment) DrawNeighborHud(s);
+                DrawOilHud(s);
                 DrawReticle(s);
             }
         }
@@ -372,10 +381,11 @@ public partial class Abdrogalik {
                 }
                 plan[i].visited=true;
                 room=i; foes=occupants[i]; center.x=o.x+240; center.y=o.y+135;
-                if(InApartment) {
+                if(UsesTemplates) {
                     ClearApartmentThreshold(i);
-                    if(i==bossRoom) RingDoorbell();
+                    if(InApartment && i==bossRoom) RingDoorbell();
                     else doorbell.Stop();
+                    if(InIndustrial && i==bossRoom && DoorsLocked(i)) Sound(Fx.SubBass,.59f,null,.67f);
                 }
                 RememberFoes();
                 InvalidatePaths();
@@ -394,17 +404,17 @@ public partial class Abdrogalik {
         double targetX=Math.Max(left,Math.Min(mapWidth-466,hero.x-240));
         targetX+=lead.x;
         double targetY=(room==entryRoom?origins[room].y:Math.Max(-14,Math.Min(mapHeight-256,hero.y-135)))+lead.y;
-        if(!InApartment && randomizeRooms && (room==transitionRoom || plan[room].type==ShopId)) {
+        if(!UsesTemplates && randomizeRooms && (room==transitionRoom || plan[room].type==ShopId)) {
             // Keep both shelves or the entire lift in frame. Release the camera
             // progressively as the player walks back into a corridor.
             double InHall(double offset,double radius)=>offset-Math.Clamp(offset,-radius,radius);
             targetX=origins[room].x+InHall(hero.x-center.x,139)+lead.x*.33;
             targetY=origins[room].y+InHall(hero.y-center.y,89)+lead.y*.33;
         }
-        if(InApartment && (room==flat.balcony || plan[room].type==ShopId)) {
+        if(UsesTemplates && (room==flat.balcony || plan[room].type==ShopId || InIndustrial && room==bossRoom && DoorsLocked(room))) {
             targetX=origins[room].x;
             targetY=origins[room].y-21;
-        } else if(InApartment) {
+        } else if(UsesTemplates) {
             targetX=hero.x-240+lead.x*.5;
             targetY=hero.y-157+lead.y*.5;
         } else if(InArena && DoorsLocked(room)) AimStage(ref targetX,ref targetY);

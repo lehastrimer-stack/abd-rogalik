@@ -45,7 +45,7 @@ public partial class Abdrogalik {
 
     void PrepareRewards() {
         heartSold=false;
-        var rooms=plan.Where((n,i)=>InApartment?i!=bossRoom && occupants[i].Count>0:n.type<ShopId)
+        var rooms=plan.Where((n,i)=>UsesTemplates?i!=bossRoom && occupants[i].Count>0:n.type<ShopId)
             .OrderBy(n=>n.shape).ToArray();
         for(int i=0;i<rooms.Length;i++)
             rooms[i].coinsLeft=(i+1)*FloorCoins/rooms.Length-i*FloorCoins/rooms.Length;

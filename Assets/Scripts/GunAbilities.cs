@@ -218,7 +218,7 @@ public partial class Abdrogalik {
                 foreach(var e in foes) if(Affects(at,e,r+5)) {
                     e.chilled=3.2;
                     e.frost=2;
-                    e.stun=Math.Max(e.stun,e.type==Speaker?.3:1.55);
+                    e.stun=Math.Max(e.stun,e.type is Speaker or OilBoss?.3:1.55);
                 }
                 for(int j=0;j<8;j++) {
                     var q=Shot(at,tau*j/8+a,9);q.special=false;
@@ -253,7 +253,7 @@ public partial class Abdrogalik {
                 Pulse(at,r*(.66+n*.39),23,Fx.Satellite,5);
                 ClearShotsAt(at,r*(.66+n*.39));
                 foreach(var e in foes) if(Affects(at,e,r*(.66+n*.39)))
-                    e.stun=Math.Max(e.stun,e.type==Speaker?.16:.68);
+                    e.stun=Math.Max(e.stun,e.type is Speaker or OilBoss?.16:.68);
                 return More(3,.26);
             case Weapon.Bank:
                 for(int j=0;j<6;j++) {
@@ -294,7 +294,7 @@ public partial class Abdrogalik {
                 return More(4,.13);
             case Weapon.Alarm:
                 if(n==0 || n==20) Pulse(at,r,32,Fx.Clock);
-                foreach(var e in foes) if(Affects(at,e,r)) e.stun=e.type==Speaker?.06:.17;
+                foreach(var e in foes) if(Affects(at,e,r)) e.stun=e.type is Speaker or OilBoss?.06:.17;
                 return More(21,.105);
             case Weapon.Rain: {
                 var p=OffsetPoint(from,a,18+n*31);

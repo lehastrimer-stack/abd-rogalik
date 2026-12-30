@@ -11,8 +11,8 @@ public partial class Abdrogalik {
         merchant=new Body(o.x+240,o.y+96);
         AddProp(new RectInt(o.x+224,o.y+86,32,10),manakov);
         AddProp(new RectInt(o.x+184,o.y+104,112,18),counter,
-            InApartment?Resources.Load<Texture2D>("Apartment/ShopCounter"):null);
-        if(InApartment && !apartmentStand) apartmentStand=Resources.Load<Texture2D>("Apartment/ShopStand");
+            UsesTemplates?Resources.Load<Texture2D>(RoomAssets+"ShopCounter"):null);
+        if(UsesTemplates) apartmentStand=Resources.Load<Texture2D>(RoomAssets+"ShopStand");
         foreach(var item in new[]{Stock.Heart,Stock.Gun}) {
             var p=Stand(item);
             FillFloor(new RectInt((int)p.x-17,(int)p.y-13,34,14),false);
@@ -56,7 +56,7 @@ public partial class Abdrogalik {
             Color accent=item==Stock.Heart?new Color32(255,87,68,255):devGold;
             void RectAt(float u,float v,float w,float h,Color c)=>DevFill(new Rect((x+u)*s,(y+v)*s,w*s,h*s),c);
             RectAt(-19,-8,38,12,new Color32(20,14,13,142));
-            if(InApartment) {
+            if(UsesTemplates) {
                 PixelCanvas.DrawTexture(new Rect((x-17)*s,(y-16)*s,34*s,18*s),apartmentStand);
             } else {
                 RectAt(-17,-15,34,17,devInk);

@@ -58,6 +58,7 @@ public partial class Abdrogalik {
 
     void CaptureShowcase() {
         try {
+            if(industrialReel) { RecordIndustrial();return; }
             if(apartmentTour) { RecordApartment();return; }
             if(concert) { RecordConcert(); return; }
             string name;
@@ -202,7 +203,7 @@ public partial class Abdrogalik {
                 case 25:
                     Change(Mode.Pause);name="Pause";break;
                 case 26: case 27: case 28:
-                    seenMask=(1<<notes.Length)-1;OpenBook();
+                    seenMask=-1;OpenBook();
                     bookIndex=still==27?BaconXL:still==28?Sprat:Speaker;
                     name=still==27?"Bestiary":still==28?"Sprat":"BossEntry";break;
                 case 29:

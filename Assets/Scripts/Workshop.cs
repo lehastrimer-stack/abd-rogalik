@@ -274,7 +274,7 @@ public partial class Abdrogalik {
             case Weapon.Bee: if(p.special && p.signal==0) e.marked=3.5;break;
             case Weapon.Elastic:
             case Weapon.Fish:
-                if(e.type!=Speaker) {
+                if(e.type is not (Speaker or OilBoss)) {
                     BeamFx(hero,e,ShotTint(p),.16f,1);
                     Push(e,e.Aim(hero),Math.Clamp(e.Dist(hero)-43,0,p.gun==Weapon.Elastic?13:p.special?27:18));
                 }
@@ -290,7 +290,7 @@ public partial class Abdrogalik {
                 foreach(var other in foes) if(Affects(p,other,43)) {
                     other.exposed=1.8;
                     other.flash=.089;
-                    other.stun=Math.Max(other.stun,other.type==Speaker?.042:.32);
+                    other.stun=Math.Max(other.stun,other.type is Speaker or OilBoss?.042:.32);
                 }
                 ImpactRing(p,43);break;
             case Weapon.Bell: FinishWorkshop(p);break;

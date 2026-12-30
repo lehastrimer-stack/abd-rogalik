@@ -43,7 +43,7 @@ public partial class Abdrogalik {
         vents.Clear();
         missiles.Clear();
         cream.Clear();
-        ClearWine();
+        ClearPoisonPools();
         kickX=kickY=0;shakeLeft=0;
         bursts.Clear();
         ResetArsenalState();
@@ -215,7 +215,8 @@ public partial class Abdrogalik {
 
     static bool TouchesRound(Round p,Body e) {
         // Aiming at the head or body of the tall speaker should work as well as aiming at its base.
-        double height=FoeHeight(e.type)+SnackLift(e);
+        if(e.type==Screw && e.fuse>0) return false;
+        double height=TargetHeight(e);
         double dx=p.x-e.x,dy=p.y-MuzzleHeight;
         dy-=Math.Clamp(dy,e.y-Math.Max(height-e.r,e.r),e.y-e.r);
         double radius=e.r+(p.gun==Weapon.Slipper?6:p.gun==Weapon.Soap?5:3);

@@ -27,13 +27,24 @@ public partial class Abdrogalik {
         ("РЫВОК","Замирает, выворачивает голову и бросается по намеченной линии.","Сойди с линии после щелчка."),
         ("УДАР ЛАПАМИ","Поднимает обе лапы и со всей силы бьёт по полу. Удар накрывает весь круг.","Бей мишку, пока он опускает лапы."),
         ("ПРЕСЛЕДОВАНИЕ","Проплывает сквозь мебель. Выпускает огонёк, который поначалу поворачивает за Артёмом.","Заведи огонёк за шкаф."),
-        ("КРУГОВОЙ ЗАЛП","Скрежещет зубами и выпускает кольцо красных осколков. Каждый раз меняет направление залпа.","Издалека проще проскочить в просвет.")
+        ("КРУГОВОЙ ЗАЛП","Скрежещет зубами и выпускает кольцо красных осколков. Каждый раз меняет направление залпа.","Издалека проще проскочить в просвет."),
+        ("НАЛЁТ","Заходит по прямой. В полёте выпускает с обоих крыльев парные очереди.","Пропусти самолёт и заходи ему в хвост."),
+        ("САМОПОДРЫВ","Фиксирует курс, пикирует и взрывается после короткого писка.","Сбей его до взрыва или выйди за круг."),
+        ("СБРОС ДАВЛЕНИЯ","Вращает красный маховик и трижды выпускает струи в четыре стороны.","Следи, куда повернутся спицы."),
+        ("БРОНЕЩИТ","Закрывает заслонку перед залпом. Сталь гасит почти весь урон.","Бей сразу после залпа, пока щель открыта."),
+        ("РИКОШЕТ","Разгоняется по прямой и один раз отскакивает от препятствия.","Дождись отскока подальше от стены."),
+        ("БУРАВ","Ввинчивается в пол и выскакивает снизу в отмеченной точке.","Отойди от метки и бей на выходе."),
+        ("ОЧЕРЕДЬ","Три болта по очереди целятся и стреляют. Каждый заново ловит цель.","Двигайся поперёк линии огня."),
+        ("БОСС ПРОМЗОНЫ","Ныряет в нефть, оставляет ядовитый след и поднимает из пола нефтяные столбы.","После всплытия броня ненадолго исчезает.")
     };
     int seenMask,bookIndex;
     readonly List<int> book=new();
     static readonly Rect bookBack=new(339,294,121,24);
     const int BookColumns=4;
-    static Rect BookSlot(int i)=>new(20+i%BookColumns*43,55+i/BookColumns*40,39,36);
+    Rect BookSlot(int i) {
+        int step=book.Count>24?30:40;
+        return new Rect(20+i%BookColumns*43,55+i/BookColumns*step,39,step-4);
+    }
 
     void ReadEncounters() {
         seenMask=sandboxRun?0:PlayerPrefs.GetInt(SeenKey,0);
@@ -81,7 +92,13 @@ public partial class Abdrogalik {
     void Portrait(int id,Rect r,bool large) {
         Texture2D tex;int w=48,h=48,row=0;
         float centerY=24,extent=26;
-        if(NewSnack(id)) {
+        if(id==OilBoss) {
+            tex=OilArt;w=128;h=112;centerY=58;extent=124;
+        } else if(IndustrialFoe(id)) {
+            tex=IndustrialArt;w=h=64;row=id-PlaneDrone;
+            centerY=54-FoeHeight(id)*.5f;
+            extent=id switch {PlaneDrone=>44,FpvDrone=>44,Bolts=>40,_=>38};
+        } else if(NewSnack(id)) {
             tex=snackSet;w=68;h=76;row=id-BaconXL;
             centerY=Giant(id)?37:50;extent=Giant(id)?70:45;
         } else if(ApartmentFoe(id)) {
@@ -114,7 +131,7 @@ public partial class Abdrogalik {
             bool active=i==bookIndex;
             DevFill(Size(a),active?devGold:new Color32(69,81,75,255));
             DevFill(Area(a.x+1,a.y+1,a.width-2,a.height-2),active?new Color32(73,53,33,255):devInk);
-            Portrait(id,Area(a.x+4,a.y+3,31,30),false);
+            Portrait(id,Area(a.x+4,a.y+2,31,a.height-4),false);
         }
         if(book.Count==0) {
             PixelText(Area(207,133,244,20),"Записей пока нет",12*s,devGold);

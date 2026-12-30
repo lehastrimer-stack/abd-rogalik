@@ -19,5 +19,7 @@ public static class Desktop {
         AssetDatabase.SaveAssets();
         var report=BuildPipeline.BuildPlayer(Scenes,"Build/Windows/abdrogalik.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
         if(report.summary.result!=BuildResult.Succeeded) throw new System.Exception("Windows build failed");
+        File.WriteAllText("Build/Windows/Industrial.cmd",
+            "@echo off\r\ncd /d \"%~dp0\"\r\nstart \"\" \"abdrogalik.exe\" --industrial\r\n");
     }
 }

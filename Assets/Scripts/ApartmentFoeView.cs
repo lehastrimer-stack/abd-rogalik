@@ -7,11 +7,19 @@ public partial class Abdrogalik {
     const int FlatEffectRow=Redbox-Sausage+1;
 
     void DrawApartmentHazards() {
-        if(winePuddles.Count>0) {
+        if(poisonPools.Count>0) {
             var old=PixelCanvas.color;
-            foreach(var pool in winePuddles) {
+            foreach(var pool in poisonPools) {
                 PixelCanvas.color=new Color(1,1,1,Mathf.Clamp01((float)pool.t*2));
-                Frame(FlatFoeArt,pool.x,pool.y,(int)(pool.t*6)%4,FlatEffectRow,64,64,32);
+                if(pool.type==OilBoss) Frame(OilEffects,pool.x,pool.y,pool.pattern%4,1,64,96,48);
+                else Frame(FlatFoeArt,pool.x,pool.y,(int)(pool.t*6)%4,FlatEffectRow,64,64,32);
+            }
+            // Draw the bubbles on top of the complete slick so that neighbouring
+            // deposits don't clip the animation.
+            foreach(var pool in poisonPools) {
+                if(pool.type!=OilBoss || pool.pattern%2!=0) continue;
+                PixelCanvas.color=new Color(1,1,1,Mathf.Clamp01((float)pool.t*2));
+                Frame(OilEffects,pool.x,pool.y,(int)(pool.t*8+pool.pattern*3)%8,2,64,96,48);
             }
             PixelCanvas.color=old;
         }

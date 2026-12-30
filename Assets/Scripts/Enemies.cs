@@ -64,6 +64,8 @@ public partial class Abdrogalik {
         }
     }
     void EnemyTick(Body e,double dt) {
+        if(e.type==OilBoss) { TickOilBoss(e,dt); return; }
+        if(IndustrialFoe(e.type)) { TickIndustrialFoe(e,dt);return; }
         if(e.type==Neighbor) { TickNeighbor(e,dt); return; }
         if(ApartmentFoe(e.type)) { TickApartmentFoe(e,dt); return; }
         if(e.type==Speaker) { SpeakerTick(e,dt); return; }
